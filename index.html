@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <title>Kanto Horde — Meowth AoE Simülatörü (Nihai v8 - Akıllı Öneri)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ... [Stiller öncekiyle aynı] ... */
+body { font-family: Arial,sans-serif; margin:20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color:#111; }
+.main-container { max-width:1800px; margin:0 auto; }
+h1 { color:#fff; margin:0 0 20px; display:flex; align-items:center; gap:15px; text-shadow:0 2px 4px rgba(0,0,0,0.2); flex-wrap:wrap;}
+h1 i { font-size:1.2em; }
+.description{ background-color:#fff3cd; padding:15px; border-radius:8px; border-left:5px solid #ffc107; margin-bottom:20px; color:#856404;}
+.grid{display:grid;grid-template-columns:500px 1fr;gap:20px;align-items:start;}
+@media(max-width:1400px){.grid{grid-template-columns:1fr;}}
+.card{background:#fff;padding:25px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+.card h3{color:#333;margin-top:0;display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:3px solid #4CAF50;}
+.card h3 i{color:#4CAF50;}
+label{display:block;font-size:14px;margin:12px 0 6px;color:#333;font-weight:600;}
+label i{margin-right:8px;color:#666;}
+input[type="text"],input[type="number"],select{width:100%;padding:10px 12px;border:2px solid #ddd;border-radius:6px;font-size:14px;transition:border-color 0.3s;box-sizing:border-box;}
+input[type="text"]:focus,input[type="number"]:focus,select:focus{border-color:#4CAF50;outline:none;}
+input[type="checkbox"]{margin-right:8px;width:18px;height:18px;cursor:pointer;}
+button{background:linear-gradient(135deg,#4CAF50 0%,#45a049 100%);color:#fff;padding:12px 25px;border:0;border-radius:8px;cursor:pointer;font-size:16px;font-weight:bold;transition:transform 0.2s, box-shadow 0.2s;display:inline-flex;align-items:center;gap:10px;}
+button:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(76,175,80,0.4);}
+button:active{transform:translateY(0);}
+button i{font-size:1.1em;}
+#downloadBtn{background:linear-gradient(135deg,#2196F3 0%,#1976D2 100%);}
+#downloadBtn:hover{box-shadow:0 5px 15px rgba(33,150,243,0.4);}
+table{width:100%;border-collapse:collapse;margin-top:15px;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+th,td{padding:10px 6px;border:1px solid #e5e7eb;text-align:center;font-size:12px;vertical-align:middle;}
+th{background:linear-gradient(135deg,#4CAF50 0%,#45a049 100%);color:#fff;font-weight:bold;cursor:pointer;user-select:none;position:relative;padding-right:20px;}
+th:hover{background:linear-gradient(135deg,#45a049 0%,#388e3c 100%);}
+th.sort-asc::after{content:' ▲';position:absolute;right:5px;font-size:10px;}
+th.sort-desc::after{content:' ▼';position:absolute;right:5px;font-size:10px;}
+tr:nth-child(even){background-color:#f9f9f9;}
+tr:hover{background-color:#e8f5e9;}
+.summary-box{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;padding:20px;border-radius:10px;margin-bottom:15px;box-shadow:0 5px 15px rgba(0,0,0,0.2);text-align:center;}
+.summary-box i{margin-right:10px;}
+.footer{margin-top:20px;font-size:14px;color:#fff;text-align:center;padding:15px;text-shadow:0 1px 2px rgba(0,0,0,0.2);}
+.footer i{margin:0 5px;}
+.checkbox-label{display:flex;align-items:center;margin:10px 0;cursor:pointer;padding:10px;background-color:#f5f5f5;border-radius:6px;transition:background-color 0.3s;}
+.checkbox-label:hover{background-color:#e8f5e9;}
+.info-badge{display:inline-block;background-color:#e3f2fd;color:#1976d2;padding:8px 12px;border-radius:6px;font-size:12px;margin-top:8px;border-left:3px solid #2196F3;}
+.suggestion-box{background-color:#e8f5e9;color:#2e7d32;padding:15px;border-radius:8px;margin-top:15px;border-left:5px solid #4CAF50;font-size:13px; display: none;}
+.suggestion-box strong{color:#1b5e20; display: none;}
+.suggestion-box strong.active { display: inline; }
+
+.horde-select-container{background-color:#f5f5f5;padding:15px;border-radius:8px;margin:15px 0;}
+#hordeSelect{background-color:white;max-height:280px;}
+.button-group{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.stat-highlight{background-color:#fff3cd;padding:4px 8px;border-radius:4px;font-weight:bold;color:#856404;}
+.loading{display:none;text-align:center;padding:20px;color:#4CAF50;font-size:18px;}
+.loading i{animation:spin 1s linear infinite;}
+@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+.results-container{overflow-x:auto;}
+.strategy-badge{display:inline-block;padding:3px 6px;border-radius:4px;font-size:10px;font-weight:bold;margin:2px;}
+.strat-maxhp{background-color:#ffcdd2;color:#c62828;}
+.strat-maxspdef{background-color:#c5cae9;color:#283593;}
+.strat-balanced{background-color:#c8e6c9;color:#2e7d32;}
+.methodology{background-color:#f5f5f5;padding:20px;border-radius:8px;margin-top:30px;border-left:5px solid #2196F3;}
+.methodology h3{color:#333;margin-top:0;}
+.methodology ul{line-height:1.8;}
+.explanation-box { background:#fff; padding:20px; border-radius:12px; box-shadow:0 5px 20px rgba(0,0,0,0.1); margin-bottom:20px; }
+.explanation-box .simple-desc { font-size:16px; color:#333; margin-top:0; }
+.explanation-box .toggle-details { color:#2196F3; cursor:pointer; font-weight:bold; font-size:14px; text-decoration:none; }
+.explanation-box .toggle-details:hover { text-decoration:underline; }
+.explanation-box .detailed-desc { display:none; margin-top:15px; padding-top:15px; border-top:1px solid #eee; line-height:1.7; font-size:14px; }
+.horde-select-option-pokemon { font-weight:bold; color:#0056b3; margin-left:5px; }
+.hp-bar-container { position: relative; height: 22px; background-color: #f1f1f1; border-radius: 4px; overflow: hidden; min-width: 80px; }
+.hp-bar { position: absolute; top: 0; left: 0; height: 100%; background-color: #4CAF50; transition: width 0.3s ease; z-index: 1; opacity: 0.6; }
+.hp-bar-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; color: #000; font-weight: bold; font-size: 11px; white-space: nowrap; text-shadow: 0 0 2px #fff; }
+.hp-ohko { color: #f44336; font-weight: bold; }
+.filter-inputs { display: none; grid-template-columns: 1fr 1fr; gap: 10px; background-color: #f5f5f5; padding: 10px; border-radius: 8px; margin: 15px 0; }
+</style>
+</head>
+<body>
+
+<div class="main-container">
+
+<h1><i class="fas fa-cat"></i> Kanto Horde — Meowth AoE Simülatörü <i class="fas fa-calculator"></i></h1>
+
+<div class="explanation-box">
+    <p class="simple-desc" id="lang-tr-simple">
+        <i class="fas fa-bullseye"></i> <strong>Amaç:</strong> Bu araç, AoE (Hyper Voice) saldırısı kullanan Meowth'unuzun, belirli bir 'horde'daki (sürüdeki) hangi Pokémon'ları TEK ATAMAYACAĞINI (OHKO) hesaplar.
+    </p>
+
+    <a href="javascript:void(0)" class="toggle-details" id="toggleDetailsBtn">
+        <span id="lang-tr-toggle">Detaylı Açıklamayı Göster <i class="fas fa-chevron-down"></i></span>
+    </a>
+
+    <div class="detailed-desc" id="detailedExplanation">
+        <div id="lang-tr-detailed">
+            <p>Bu simülatör, PokeMMO'da 'horde' avlarken yüksek IV (Özellikle HP ve Sp.Def) değerlerine sahip Pokémon'ları yakalamak için kullanılır.</p>
+            <ul>
+                <li style="background-color:#fff3cd;padding:5px;border-radius:4px;"><strong><i class="fas fa-gem"></i> 💎 Değerli Maden Alanı:</strong> Bu ikon, o Pokémon'un EV kazancı (örn: Sp.Def), rekabetçi rolü (örn: Tank) ve bu filtrenin amacı (yüksek HP/Sp.Def) için **mükemmel bir kesişim kümesi** sunduğunu gösterir.</li>
+                <li><strong>Nasıl Çalışır:</strong> Meowth'unuzun değerlerini girersiniz. Araç, seçtiğiniz 'horde'daki her Pokémon'un olası tüm seviyeleri için 32x32 IV kombinasyonunu ve 25 farklı Nature'ı (Toplam Seviye Sayısı x 1024 x 25 = **25600** kombinasyon) simüle eder.</li>
+                <li><strong>Sonuç:</strong> Tablo, tüm bu olası Seviye/IV/Nature kombinasyonlarından kaçının (% kaçının) Meowth'unuzun maksimum AoE hasarından sağ kurtulacağını gösterir.</li>
+                <li><strong>Neden Önemli:</strong> % değeri ne kadar düşükse, hayatta kalan Pokémon'un o kadar yüksek IV'lere sahip olma olasılığı artar.</li>
+                <li><strong>Kalan HP Sütunları:</strong> Bu sütunlar, hayatta kalan kombinasyonlar arasındaki en "kıl payı" kurtulan (Min Kalan HP) ve en "rahat" kurtulan (Max Kalan HP) senaryoları gösterir.</li>
+                <li style="background-color:#e3f2fd;padding:5px;border-radius:4px;"><strong><i class="fas fa-star"></i> Elit Filtre İpucu:</strong>
+                    "İdeal Filtre %" aralığını kullanarak istediğiniz filtreyi ayarlayın.
+                    <ul>
+                        <li>5'li bir horde'da (örn: Meowth) **1 Pokémon** kalsın istiyorsanız: `Min: 1` - `Max: 20` (1/5 = 20%)</li>
+                        <li>3'lü bir horde'da (örn: Zubat) **1 Pokémon** kalsın istiyorsanız: `Min: 1` - `Max: 33` (1/3 = 33%)</li>
+                        <li>5'li bir horde'da **1-2 Pokémon** kalsın istiyorsanız: `Min: 1` - `Max: 40` (2/5 = 40%)</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="description" id="lang-tr">
+    <i class="fas fa-info-circle"></i>
+    AoE çarpanı: <span class="stat-highlight">0.75</span> (%25 azaltma). Hesaplama deterministiktir, rastgelelik (damage roll) yoktur. <br>
+    <i class="fas fa-chart-line"></i> Min ratio = <strong>0.85</strong> / Max ratio = <strong>1.00</strong> — Hasar bu iki aralıkta hesaplanır (AoE çarpanı bu değerlere eklenir).
+</div>
+
+
+<div class="grid">
+
+<div class="card">
+    <h3 id="lang-tr-attacker"><i class="fas fa-cog"></i> Saldırgan Meowth'un Değerleri</h3>
+
+    <div id="lang-tr-form">
+        <label><i class="fas fa-level-up-alt"></i> Level</label>
+        <input id="atkLevel" type="number" value="100" min="1" max="100">
+        <label><i class="fas fa-dna"></i> Nature</label>
+        <select id="atkNature">
+          <option value="modest">Modest (SpA ↑)</option>
+          <option value="mild">Mild (SpA ↑ / Def ↓)</option>
+          <option value="rash">Rash (SpA ↑ / SpD ↓)</option>
+          <option value="neutral" selected>Neutral</option>
+          <option value="quiet">Quiet (SpA ↑ / Speed ↓)</option>
+          <option value="spatk_down">SpA ↓</option>
+        </select>
+        <label><i class="fas fa-bolt"></i> Sp. Atk IV/EV (örn: 31/252)</label>
+        <input id="atkIVs" type="text" value="31/252" placeholder="IV/EV">
+        <label><i class="fas fa-fist-raised"></i> Move Power</label>
+        <input id="movePower" type="number" value="90" placeholder="90 (Hyper Voice)">
+        <label><i class="fas fa-gem"></i> Eşya</label>
+        <select id="itemMult">
+            <option value="1.0" selected>Yok</option>
+            <option value="1.2">Silk Scarf</option>
+        </select>
+        <label class="checkbox-label">
+            <input id="isAoE" type="checkbox" checked>
+            <span><i class="fas fa-expand-arrows-alt"></i> Hareket bir AoE (AoE çarpanı uygulanacak)</span>
+        </label>
+        </div>
+
+    <div class="info-badge">
+        <i class="fas fa-lightbulb"></i> AoE çarpanı = <span id="info-aoe">0.75</span> | Meowth Base SpA = <span id="info-base-spa">40</span>
+    </div>
+
+    <label class="checkbox-label" style="background-color: #f5f5f5; padding: 10px; border-radius: 8px; margin-top: 15px;">
+        <input id="enableFilters" type="checkbox">
+        <span id="lang-tr-enable-filter"><i class="fas fa-toggle-off"></i> İdeal Filtrelemeyi Etkinleştir</span>
+    </label>
+
+    <div class="filter-inputs">
+        <div>
+            <label><i class="fas fa-filter"></i> İdeal Filtre Min %</label>
+            <input id="filterMin" type="number" value="1" min="0" max="100">
+        </div>
+        <div>
+            <label><i class="fas fa-percent"></i> İdeal Filtre Max %</label>
+            <input id="filterMax" type="number" value="30" min="0" max="100">
+        </div>
+    </div>
+
+
+    <div class="horde-select-container">
+        <label id="lang-tr-horde"><i class="fas fa-map-marker-alt"></i> Horde seç (Ctrl/Shift çoklu seçer)</label>
+        <select id="hordeSelect" multiple size="10"></select>
+    </div>
+
+    <div class="button-group">
+        <button id="runBtn">
+            <span id="lang-tr-run"><i class="fas fa-play-circle"></i> Hesapla</span>
+        </button>
+        <button id="downloadBtn">
+            <span id="lang-tr-csv"><i class="fas fa-download"></i> CSV İndir</span>
+        </button>
+    </div>
+
+</div>
+
+<div class="card">
+    <h3 id="lang-tr-results"><i class="fas fa-chart-pie"></i> Sonuçlar</h3>
+
+    <div class="summary-box" id="summary">
+        <span id="lang-tr-summary-wait"><i class="fas fa-hourglass-half"></i> Henüz hesaplanmadı.</span>
+    </div>
+
+    <div class="loading" id="loading">
+        <span id="lang-tr-loading"><i class="fas fa-spinner"></i> Simülasyon yapılıyor...</span>
+    </div>
+
+    <div class="suggestion-box" id="autoHordeSuggestions">
+        <i class="fas fa-lightbulb"></i>
+        <strong id="lang-tr-suggestion-unfiltered-title">En Düşük Ort. Yüzdeli Hordeler (Hayatta Kalan İçeren):</strong>
+        <strong id="lang-tr-suggestion-title">İdeal Filtreler (Düşük % = İyi):</strong>
+        <strong id="lang-tr-suggestion-none" style="color:#c62828;">Uygun horde bulunamadı. Hasarınızı veya filtre aralığınızı ayarlayın.</strong>
+        <span id="suggestionText"></span>
+    </div>
+
+
+    <div class="results-container">
+        <table id="resultsTable">
+            <thead id="lang-tr-thead">
+                <tr>
+                    <th data-sort="0" data-type="text">Konum <i class="fas fa-sort"></i></th>
+                    <th data-sort="1" data-type="text">Pokémon <i class="fas fa-sort"></i></th>
+                    <th data-sort="2" data-type="text">Seviye Aralığı <i class="fas fa-sort"></i></th>
+                    <th data-sort="3" data-type="number">Hayatta <i class="fas fa-sort"></i></th>
+                    <th data-sort="4" data-type="number">% <i class="fas fa-sort"></i></th>
+                    <th data-sort="5" data-type="number">Min Kalan HP <i class="fas fa-sort"></i></th>
+                    <th data-sort="6" data-type="number">Max Kalan HP <i class="fas fa-sort"></i></th>
+                    <th data-sort="7" data-type="number">Min Dmg <i class="fas fa-sort"></i></th>
+                    <th data-sort="8" data-type="number">Max Dmg <i class="fas fa-sort"></i></th>
+                    <th data-sort="9" data-type="text">HP≈SpD <i class="fas fa-sort"></i></th>
+                    <th data-sort="10" data-type="text">MaxHP→MinSpD <i class="fas fa-sort"></i></th>
+                    <th data-sort="11" data-type="text">MaxSpD→MinHP <i class="fas fa-sort"></i></th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+</div>
+</div>
+
+<div class="methodology">
+    <h3 id="lang-tr-methodology"><i class="fas fa-calculator-alt"></i> Hesaplama Metodolojisi</h3>
+
+    <div id="lang-tr-methodology-desc">
+        <ul>
+            <li><strong>Saldıran (Meowth) Sp.Atk:</strong> <code>Stat = floor( ( ( (Base+IV)*2 + floor(EV/4) ) * Lvl/100 ) + 5 ) * Nature</code></li>
+            <li><strong>Savunan (Hedef) HP:</strong> <code>HP = floor( ( (Base+IV)*2 + floor(EV/4) ) * Lvl/100 ) + Lvl + 10</code> (EV=0)</li>
+            <li><strong>Savunan (Hedef) Sp.Def:</strong> <code>Stat = floor( ( ( (Base+IV)*2 + floor(EV/4) ) * Lvl/100 ) + 5 ) * Nature</code> (EV=0, Nature 25 farklı olasılığa göre değişir)</li>
+            <li><strong>Hasar Formülü:</strong> <code>Dmg = floor( ( ( ( (2*Lvl/5+2) * Power * (Atk/Def) ) / 50 ) + 2 ) * Modifiers</code></li>
+            <li><strong>Hayatta Kalma Şartı:</strong> Pokémon, <code>Max Hasar < Hedef HP</code> olduğunda hayatta kalır. (Seviye Aralığı x 1024 IV x 25 Nature kombinasyonu için test edilir).</li>
+            <li><strong>Min Kalan HP:</strong> Hayatta kalan <strong>tüm</strong> kombinasyonlar arasında, <code>(Kendi HP'si - Yediği Max Hasar)</code> değeri <strong>en düşük</strong> olanın kalan canı. (≤ 0 ise "OHKO" yazılır.)</li>
+            <li><strong>Max Kalan HP:</strong> Hayatta kalan <strong>tüm</strong> kombinasyonlar arasında, <code>(Kendi HP'si - Yediği Min Hasar)</code> değeri <strong>en yüksek</strong> olanın kalan canı.</li>
+        </ul>
+    </div>
+</div>
+
+
+<div class="footer">
+    <i class="fas fa-code"></i> Candan Arkadaşım Gemini & KralMarx tarafından hazırlanan bu PokeMMO AoE hasar simülatörü hayırsız dostlara gelsin.
+    <i class="fas fa-heart" style="color: #ff6b6b;"></i>
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    // --- TÜM SABİTLER ---
+    const GAME_CONSTANTS = { MIN_DAMAGE_RATIO: 0.85, MAX_DAMAGE_RATIO: 1.00, AOE_MULTIPLIER: 0.75, MEOWTH_BASE_SPA: 40 };
+    const NATURE_COUNTS = { plus_spdef: 4, minus_spdef: 4, neutral_spdef: 17, total: 25 };
+    // --- DÜZELTİLMİŞ BASE_STATS ---
+    const BASE_STATS = {
+        "Meowth": {hp:40, spdef:40},
+        "Mankey": {hp:40, spdef:45}, // **** BU SATIR GERİ EKLENDİ ****
+        "Persian": {hp:65, spdef:65},
+        "Diglett": {hp:10, spdef:45},
+        "Dugtrio": {hp:35, spdef:70},
+        "Zubat": {hp:40, spdef:40},
+        "Golbat": {hp:75, spdef:75},
+        "Geodude": {hp:40, spdef:30},
+        "Graveler": {hp:55, spdef:45},
+        "Paras": {hp:35, spdef:55},
+        "Parasect": {hp:60, spdef:80},
+        "Bellsprout": {hp:50, spdef:30},
+        "Weepinbell": {hp:65, spdef:45},
+        "Pidgey": {hp:40, spdef:35},
+        "Pidgeotto": {hp:63, spdef:50},
+        "Tentacool": {hp:40, spdef:100},
+        "Tentacruel": {hp:80, spdef:120},
+        "Poliwag": {hp:40, spdef:40},
+        "Poliwhirl": {hp:65, spdef:50},
+        "Magnemite": {hp:25, spdef:55},
+        "Magneton": {hp:50, spdef:70},
+        "Sandshrew": {hp:50, spdef:30},
+        "Sandslash": {hp:75, spdef:55},
+        "Ekans": {hp:35, spdef:54},
+        "Arbok": {hp:60, spdef:79},
+        "Marowak": {hp:60, spdef:80},
+        "Cubone": {hp:50, spdef:50},
+        "Slowpoke": {hp:90, spdef:40},
+        "Slowbro": {hp:95, spdef:80},
+        "Psyduck": {hp:50, spdef:50},
+        "Golduck": {hp:80, spdef:80},
+        "Kadabra": {hp:40, spdef:70},
+        "Alakazam": {hp:55, spdef:85},
+        "Magcargo": {hp:60, spdef:80},
+        "Slugma": {hp:40, spdef:40},
+        "Oddish": {hp:45, spdef:65},
+        "Gloom": {hp:60, spdef:75},
+        "Venonat": {hp:60, spdef:55},
+        "Venomoth": {hp:70, spdef:75},
+        "Doduo": {hp:35, spdef:35},
+        "Dodrio": {hp:60, spdef:60},
+        "Grimer": {hp:80, spdef:50},
+        "Muk": {hp:105, spdef:100},
+        "Ditto": {hp:48, spdef:48},
+        "Koffing": {hp:40, spdef:45},
+        "Weezing": {hp:65, spdef:70},
+        "Seaking": {hp:80, spdef:80},
+        "Goldeen": {hp:45, spdef:50},
+        "Nidorina": {hp:70, spdef:55},
+        "Nidoqueen": {hp:90, spdef:85},
+        "Kingler": {hp:55, spdef:50},
+        "Krabby": {hp:30, spdef:25},
+        "Dewgong": {hp:90, spdef:95},
+        "Seel": {hp:65, spdef:70},
+        "Rhydon": {hp:105, spdef:45},
+        "Rhyhorn": {hp:80, spdef:30},
+        "Machoke": {hp:80, spdef:60},
+        "Machop": {hp:70, spdef:35},
+        "Rapidash": {hp:65, spdef:80},
+        "Ponyta": {hp:50, spdef:65},
+        "Fearow": {hp:65, spdef:61},
+        "Spearow": {hp:40, spdef:31},
+        "Hypno": {hp:85, spdef:115},
+        "Drowzee": {hp:60, spdef:90},
+        "Lickitung": {hp:90, spdef:75},
+        "Chansey": {hp:250, spdef:105},
+        "Wobbuffet": {hp:190, spdef:58},
+        "Hoothoot": {hp:60, spdef:56},
+        "Noctowl": {hp:100, spdef:96},
+        "Skiploom": {hp:55, spdef:80},
+        "Jumpluff": {hp:75, spdef:95},
+        /* Yeni Eklenenler */
+        "Tangela": {hp: 65, spdef: 40},
+        "Nidorino": {hp: 61, spdef: 55},
+        "Gastly": {hp: 30, spdef: 35},
+        "Haunter": {hp: 45, spdef: 55},
+        "Dunsparce": {hp: 100, spdef: 65},
+        "Kakuna": {hp: 45, spdef: 25},
+        "Metapod": {hp: 50, spdef: 25},
+        "Caterpie": {hp: 45, spdef: 20},
+        "Weedle": {hp: 40, spdef: 20},
+        "Spinarak": {hp: 40, spdef: 40},
+        "Ledyba": {hp: 40, spdef: 80},
+        "Sentret": {hp: 35, spdef: 45}
+    };
+    // --- DÜZELTİLMİŞ BASE_STATS SONU ---
+
+    // --- YENİ HORDE LİSTESİ ---
+const HORDES = [
+  { key: "Route 5", pok: [
+    { n: "Mankey", lvl: 13 }, { n: "Mankey", lvl: 16 },
+    { n: "Oddish", lvl: 13 }, { n: "Oddish", lvl: 16 }, // Night
+    { n: "Bellsprout", lvl: 13 }, { n: "Bellsprout", lvl: 16 } // Day
+  ] },
+  { key: "Route 6", pok: [
+    { n: "Oddish", lvl: 13 }, { n: "Oddish", lvl: 16 }, // Night
+    { n: "Bellsprout", lvl: 13 }, { n: "Bellsprout", lvl: 16 }, // Day
+    { n: "Psyduck", lvl: 5 }, { n: "Psyduck", lvl: 20 },
+    { n: "Goldeen", lvl: 5 }, { n: "Goldeen", lvl: 20 }
+  ] },
+  { key: "Route 7", pok: [
+    { n: "Meowth", lvl: 22 }, { n: "Meowth", lvl: 24 },
+    { n: "Oddish", lvl: 22 }, { n: "Oddish", lvl: 24 }, // Night
+    { n: "Bellsprout", lvl: 22 }, { n: "Bellsprout", lvl: 24 } // Day
+  ] },
+  { key: "Route 8", pok: [
+    { n: "Meowth", lvl: 22 }, { n: "Meowth", lvl: 24 },
+    { n: "Oddish", lvl: 22 }, { n: "Oddish", lvl: 24 }, // Night
+    { n: "Bellsprout", lvl: 22 }, { n: "Bellsprout", lvl: 24 } // Day
+  ] },
+  { key: "Route 10", pok: [ { n: "Spearow", lvl: 15 }, { n: "Spearow", lvl: 17 } ] },
+  { key: "Route 12", pok: [
+    { n: "Oddish", lvl: 28 }, { n: "Oddish", lvl: 31 },
+    { n: "Gloom", lvl: 28 }, { n: "Gloom", lvl: 31 },
+    { n: "Bellsprout", lvl: 28 }, { n: "Bellsprout", lvl: 31 },
+    { n: "Weepinbell", lvl: 28 }, { n: "Weepinbell", lvl: 31 }
+  ] },
+  { key: "Route 13", pok: [
+    { n: "Oddish", lvl: 28 }, { n: "Oddish", lvl: 31 },
+    { n: "Gloom", lvl: 28 }, { n: "Gloom", lvl: 31 },
+    { n: "Bellsprout", lvl: 28 }, { n: "Bellsprout", lvl: 31 },
+    { n: "Weepinbell", lvl: 28 }, { n: "Weepinbell", lvl: 31 },
+    { n: "Ditto", lvl: 28 }, { n: "Ditto", lvl: 31 }
+  ] },
+  { key: "Route 14", pok: [
+    { n: "Oddish", lvl: 28 }, { n: "Oddish", lvl: 31 },
+    { n: "Gloom", lvl: 28 }, { n: "Gloom", lvl: 31 },
+    { n: "Bellsprout", lvl: 28 }, { n: "Bellsprout", lvl: 31 },
+    { n: "Weepinbell", lvl: 28 }, { n: "Weepinbell", lvl: 31 },
+    { n: "Ditto", lvl: 28 }, { n: "Ditto", lvl: 31 }
+  ] },
+  { key: "Route 15", pok: [
+    { n: "Gloom", lvl: 28 }, { n: "Gloom", lvl: 31 },
+    { n: "Weepinbell", lvl: 28 }, { n: "Weepinbell", lvl: 31 },
+    { n: "Ditto", lvl: 28 }, { n: "Ditto", lvl: 31 },
+    { n: "Nidorino", lvl: 28 }, { n: "Nidorino", lvl: 31 },
+    { n: "Oddish", lvl: 28 }, { n: "Oddish", lvl: 31 }, // Night
+    { n: "Bellsprout", lvl: 28 }, { n: "Bellsprout", lvl: 31 } // Day
+  ] },
+  { key: "Route 24", pok: [
+    { n: "Oddish", lvl: 12 }, { n: "Oddish", lvl: 14 },
+    { n: "Bellsprout", lvl: 12 }, { n: "Bellsprout", lvl: 14 }
+  ] },
+  { key: "Route 25", pok: [
+    { n: "Oddish", lvl: 12 }, { n: "Oddish", lvl: 14 },
+    { n: "Bellsprout", lvl: 12 }, { n: "Bellsprout", lvl: 14 }
+  ] },
+  { key: "Mt. Moon", pok: [
+    { n: "Zubat", lvl: 6 }, { n: "Zubat", lvl: 12 },
+    { n: "Geodude", lvl: 6 }, { n: "Geodude", lvl: 12 },
+    { n: "Paras", lvl: 6 }, { n: "Paras", lvl: 12 }
+  ] },
+  { key: "Rock Tunnel", pok: [
+    { n: "Zubat", lvl: 13 }, { n: "Zubat", lvl: 17 },
+    { n: "Geodude", lvl: 13 }, { n: "Geodude", lvl: 17 },
+    { n: "Machop", lvl: 13 }, { n: "Machop", lvl: 17 }
+  ] },
+  { key: "Power Plant", pok: [
+    { n: "Magnemite", lvl: 22 }, { n: "Magnemite", lvl: 37 },
+    { n: "Magneton", lvl: 22 }, { n: "Magneton", lvl: 37 }
+  ] },
+  { key: "Route 16", pok: [
+    { n: "Spearow", lvl: 22 }, { n: "Spearow", lvl: 26 },
+    { n: "Doduo", lvl: 22 }, { n: "Doduo", lvl: 26 }
+  ] },
+  { key: "Route 17", pok: [
+    { n: "Spearow", lvl: 27 }, { n: "Spearow", lvl: 29 },
+    { n: "Doduo", lvl: 27 }, { n: "Doduo", lvl: 29 }
+  ] },
+  { key: "Route 18", pok: [
+    { n: "Spearow", lvl: 27 }, { n: "Spearow", lvl: 29 },
+    { n: "Doduo", lvl: 27 }, { n: "Doduo", lvl: 29 }
+  ] },
+  { key: "Route 19", pok: [
+    { n: "Tentacool", lvl: 30 }, { n: "Tentacool", lvl: 40 },
+    { n: "Tentacruel", lvl: 30 }, { n: "Tentacruel", lvl: 40 }
+  ] },
+  { key: "Route 20", pok: [
+    { n: "Tentacool", lvl: 30 }, { n: "Tentacool", lvl: 40 },
+    { n: "Tentacruel", lvl: 30 }, { n: "Tentacruel", lvl: 40 }
+  ] },
+  { key: "Route 21", pok: [ { n: "Tangela", lvl: 33 }, { n: "Tangela", lvl: 37 } ] },
+  { key: "Route 23", pok: [
+    { n: "Ditto", lvl: 41 }, { n: "Ditto", lvl: 46 },
+    { n: "Primeape", lvl: 41 }, { n: "Primeape", lvl: 46 },
+    { n: "Arbok", lvl: 41 }, { n: "Arbok", lvl: 46 }
+  ] },
+  { key: "Pokémon Tower", pok: [
+    { n: "Gastly", lvl: 13 }, { n: "Gastly", lvl: 21 },
+    { n: "Cubone", lvl: 13 }, { n: "Cubone", lvl: 21 },
+    { n: "Haunter", lvl: 13 }, { n: "Haunter", lvl: 21 }
+  ] },
+  { key: "Safari Zone (Surf)", pok: [ { n: "Slowpoke", lvl: 25 }, { n: "Slowpoke", lvl: 35 } ] },
+  { key: "Seafoam Islands", pok: [
+    { n: "Zubat", lvl: 30 }, { n: "Zubat", lvl: 40 },
+    { n: "Golbat", lvl: 30 }, { n: "Golbat", lvl: 40 },
+    { n: "Psyduck", lvl: 30 }, { n: "Psyduck", lvl: 40 },
+    { n: "Golduck", lvl: 30 }, { n: "Golduck", lvl: 40 },
+    { n: "Slowpoke", lvl: 30 }, { n: "Slowpoke", lvl: 40 }
+  ] },
+  { key: "Pokémon Mansion", pok: [
+    { n: "Rattata", lvl: 32 }, { n: "Rattata", lvl: 40 },
+    { n: "Grimer", lvl: 32 }, { n: "Grimer", lvl: 40 },
+    { n: "Koffing", lvl: 32 }, { n: "Koffing", lvl: 40 },
+    { n: "Muk", lvl: 32 }, { n: "Muk", lvl: 40 },
+    { n: "Weezing", lvl: 32 }, { n: "Weezing", lvl: 40 },
+    { n: "Ditto", lvl: 32 }, { n: "Ditto", lvl: 40 }
+  ] },
+  { key: "Victory Road", pok: [
+    { n: "Machop", lvl: 42 }, { n: "Machop", lvl: 46 },
+    { n: "Machoke", lvl: 42 }, { n: "Machoke", lvl: 46 },
+    { n: "Marowak", lvl: 42 }, { n: "Marowak", lvl: 46 }
+  ] },
+  { key: "Cerulean Cave (Giriş)", pok: [
+    { n: "Wobbuffet", lvl: 50 }, { n: "Wobbuffet", lvl: 54 },
+    { n: "Lickitung", lvl: 50 }, { n: "Lickitung", lvl: 54 }
+  ] },
+  { key: "Cerulean Cave", pok: [
+    { n: "Golbat", lvl: 52 }, { n: "Golbat", lvl: 58 },
+    { n: "Graveler", lvl: 52 }, { n: "Graveler", lvl: 58 },
+    { n: "Magneton", lvl: 52 }, { n: "Magneton", lvl: 58 },
+    { n: "Machoke", lvl: 52 }, { n: "Machoke", lvl: 58 },
+    { n: "Marowak", lvl: 52 }, { n: "Marowak", lvl: 58 },
+    { n: "Ditto", lvl: 52 }, { n: "Ditto", lvl: 58 },
+    { n: "Kadabra", lvl: 52 }, { n: "Kadabra", lvl: 58 }
+  ] },
+  { key: "Kindle Road (1)", pok: [
+    { n: "Meowth", lvl: 34 }, { n: "Meowth", lvl: 38 },
+    { n: "Spearow", lvl: 34 }, { n: "Spearow", lvl: 38 },
+    { n: "Ponyta", lvl: 34 }, { n: "Ponyta", lvl: 38 },
+    { n: "Geodude", lvl: 34 }, { n: "Geodude", lvl: 38 }
+  ] },
+  { key: "Mt. Ember", pok: [
+    { n: "Machop", lvl: 38 }, { n: "Machop", lvl: 44 },
+    { n: "Machoke", lvl: 38 }, { n: "Machoke", lvl: 44 },
+    { n: "Geodude", lvl: 38 }, { n: "Geodude", lvl: 44 },
+    { n: "Graveler", lvl: 38 }, { n: "Graveler", lvl: 44 },
+    { n: "Weezing", lvl: 38 }, { n: "Weezing", lvl: 44 }
+  ] },
+  { key: "Cape Brink (2)", pok: [
+    { n: "Slowpoke", lvl: 44 }, { n: "Slowpoke", lvl: 50 },
+    { n: "Slowbro", lvl: 44 }, { n: "Slowbro", lvl: 50 },
+    { n: "Golduck", lvl: 40 }, { n: "Golduck", lvl: 50 }
+  ] },
+  { key: "Three Isle Port (3)", pok: [ { n: "Dunsparce", lvl: 30 }, { n: "Dunsparce", lvl: 35 } ] },
+  { key: "Bond Bridge (3)", pok: [
+    { n: "Pidgey", lvl: 30 }, { n: "Pidgey", lvl: 34 },
+    { n: "Oddish", lvl: 30 }, { n: "Oddish", lvl: 34 },
+    { n: "Gloom", lvl: 30 }, { n: "Gloom", lvl: 34 },
+    { n: "Venonat", lvl: 30 }, { n: "Venonat", lvl: 34 },
+    { n: "Bellsprout", lvl: 30 }, { n: "Bellsprout", lvl: 34 },
+    { n: "Weepinbell", lvl: 30 }, { n: "Weepinbell", lvl: 34 }
+  ] },
+  { key: "Berry Forest (3)", pok: [
+    { n: "Pidgey", lvl: 32 }, { n: "Pidgey", lvl: 36 },
+    { n: "Venonat", lvl: 32 }, { n: "Venonat", lvl: 36 }
+  ] },
+  { key: "Icefall Cave", pok: [
+    { n: "Zubat", lvl: 40 }, { n: "Zubat", lvl: 50 },
+    { n: "Golbat", lvl: 40 }, { n: "Golbat", lvl: 50 },
+    { n: "Seel", lvl: 40 }, { n: "Seel", lvl: 50 },
+    { n: "Dewgong", lvl: 40 }, { n: "Dewgong", lvl: 50 }
+  ] },
+  { key: "Lost Cave", pok: [
+    { n: "Zubat", lvl: 42 }, { n: "Zubat", lvl: 48 },
+    { n: "Golbat", lvl: 42 }, { n: "Golbat", lvl: 48 },
+    { n: "Gastly", lvl: 42 }, { n: "Gastly", lvl: 48 },
+    { n: "Haunter", lvl: 42 }, { n: "Haunter", lvl: 48 }
+  ] },
+  { key: "Pattern Bush (6)", pok: [
+    { n: "Kakuna", lvl: 20 }, { n: "Kakuna", lvl: 25 },
+    { n: "Metapod", lvl: 20 }, { n: "Metapod", lvl: 25 },
+    { n: "Caterpie", lvl: 20 }, { n: "Caterpie", lvl: 25 },
+    { n: "Weedle", lvl: 20 }, { n: "Weedle", lvl: 25 },
+    { n: "Spinarak", lvl: 20 }, { n: "Spinarak", lvl: 25 },
+    { n: "Ledyba", lvl: 20 }, { n: "Ledyba", lvl: 25 }
+  ] },
+  { key: "Ruin Valley (6)", pok: [
+    { n: "Spearow", lvl: 48 }, { n: "Spearow", lvl: 50 },
+    { n: "Fearow", lvl: 48 }, { n: "Fearow", lvl: 50 },
+    { n: "Meowth", lvl: 48 }, { n: "Meowth", lvl: 50 },
+    { n: "Sentret", lvl: 48 }, { n: "Sentret", lvl: 50 }
+  ] }
+];
+    // --- YENİ HORDE LİSTESİ SONU ---
+
+
+    // --- TÜM FONKSİYONLAR ---
+
+    const escapeHtml = (unsafe) => { /* ... Öncekiyle aynı ... */ if (typeof unsafe !== 'string') return unsafe; return unsafe .replace(/&/g, "&amp;") .replace(/</g, "&lt;") .replace(/>/g, "&gt;") .replace(/"/g, "&quot;") .replace(/'/g, "&#039;"); };
+    function populateHordeSelect() { /* ... Öncekiyle aynı ... */ const hsel = document.getElementById('hordeSelect');hsel.innerHTML = ''; HORDES.forEach((h, i) => {const o = document.createElement('option');o.value = i;const pokeGroups = {};h.pok.forEach(p => {if (!pokeGroups[p.n]) {pokeGroups[p.n] = { levels: [], isMine: false };}pokeGroups[p.n].levels.push(p.lvl);if (p.mine) {pokeGroups[p.n].isMine = true;}});const pokeStrings = Object.keys(pokeGroups).map(name => {const group = pokeGroups[name];const levels = [...new Set(group.levels)].sort((a,b) => a-b);let levelStr;if (levels.length > 1 && levels[levels.length-1] === levels[0] + levels.length -1 ) { levelStr = `${levels[0]}-${levels[levels.length - 1]}`; } else { levelStr = levels.join(', '); } const icon = group.isMine ? '💎 ' : '';return `<span class="horde-select-option-pokemon">${icon}${escapeHtml(name)} (Lvl ${levelStr})</span>`;});o.innerHTML = `${escapeHtml(h.key)} (${pokeStrings.join(', ')})`;hsel.appendChild(o);}); }
+    function parseIVEV(val){ /* ... Öncekiyle aynı ... */ const arr=val.split('/').map(Number); return {iv:arr[0]||0, ev:arr[1]||0}; }
+    function calcHP(base,iv,ev,level){ /* ... Öncekiyle aynı ... */ return Math.floor(((base+iv)*2 + Math.floor(ev/4))*level/100)+level+10; }
+    function calcOther(base,iv,ev,level,mult=1){ /* ... Öncekiyle aynı ... */ return Math.floor((((base+iv)*2 + Math.floor(ev/4))*level/100)+5)*mult; }
+    function natureMultiplierForAtk(n){ /* ... Öncekiyle aynı ... */ if(['modest','mild','rash','quiet'].includes(n)) return 1.1; if(n==='spatk_down') return 0.9; return 1.0; }
+    function damageGiven(spAtk,spDef,power,level,itemMult,ratio,aoeMult){ /* ... Öncekiyle aynı ... */ const A=Math.floor((2*level)/5+2); const raw=Math.floor((A*power*(spAtk/Math.max(1,spDef)))/50)+2; return Math.max(1, Math.floor(raw*itemMult*ratio*aoeMult)); }
+    function createHPBar(hp, percent) { /* ... Öncekiyle aynı ... */ const p = Math.max(0, Math.min(100, percent.toFixed(0))); let barColor = '#4CAF50'; if (p < 50) barColor = '#ffeb3b'; if (p < 25) barColor = '#f44336'; return `<div class="hp-bar-container" title="${hp} HP (${p}%)"><div class="hp-bar" style="width:${p}%; background-color:${barColor};"></div><span class="hp-bar-text">${hp} (${p}%)</span></div>`; }
+
+    // ✅ DÜZELTME (Seviye Aralığı & Hayatta Hesaplama & OHKO Metni): Fonksiyon tamamen güncellendi
+    function runSimulation(){
+      const tbody = document.querySelector('#resultsTable tbody');
+      tbody.innerHTML='';
+      const summary = document.getElementById('summary');
+      const loading = document.getElementById('loading');
+      const suggestionBox = document.getElementById('autoHordeSuggestions');
+      const suggestionText = document.getElementById('suggestionText');
+      const hsel = document.getElementById('hordeSelect');
+
+      suggestionBox.style.display = 'none';
+      suggestionText.innerHTML = '';
+      document.getElementById('lang-tr-suggestion-unfiltered-title').classList.remove('active');
+      document.getElementById('lang-tr-suggestion-title').classList.remove('active');
+      document.getElementById('lang-tr-suggestion-none').classList.remove('active');
+
+
+      summary.innerHTML = '<i class="fas fa-hourglass-half"></i> Hesaplanıyor...';
+      loading.style.display = 'block';
+
+      setTimeout(() => {
+        const atkLevel = Number(document.getElementById('atkLevel').value) || 100;
+        const atkNature = document.getElementById('atkNature').value;
+        const {iv: atkIV, ev: atkEV} = parseIVEV(document.getElementById('atkIVs').value);
+        const power = Number(document.getElementById('movePower').value) || 90;
+        const itemMult = Number(document.getElementById('itemMult').value) || 1.0;
+        const isAoE = document.getElementById('isAoE').checked;
+        // considerNatures kaldırıldı
+        const aoeMult = isAoE ? GAME_CONSTANTS.AOE_MULTIPLIER : 1.0;
+        const minRatio = GAME_CONSTANTS.MIN_DAMAGE_RATIO;
+        const maxRatio = GAME_CONSTANTS.MAX_DAMAGE_RATIO;
+        const filtersEnabled = document.getElementById('enableFilters').checked;
+        const filterMin = filtersEnabled ? (Number(document.getElementById('filterMin').value) || 0) : 0;
+        const filterMax = filtersEnabled ? (Number(document.getElementById('filterMax').value) || 100) : 100;
+        const natMult = natureMultiplierForAtk(atkNature);
+        const attackerSpAtk = Math.floor((((GAME_CONSTANTS.MEOWTH_BASE_SPA + atkIV)*2 + Math.floor(atkEV/4)) * atkLevel / 100 + 5) * natMult);
+        // Nature çarpanları listesi (SpDef için)
+        const targetNatureMultipliers = { plus: 1.1, neutral: 1.0, minus: 0.9 };
+
+        const csvHeaders = ["Konum","Pokémon","Seviye Aralığı","Hayatta Kalan Sayısı","Toplam Kombinasyon","Hayatta Kalma Yüzdesi","Min Kalan HP","Min Kalan HP Yüzdesi","Max Kalan HP","Max Kalan HP Yüzdesi","Min Hasar","Max Hasar","HP≈SpD IVs","MaxHP→MinSpD IVs","MaxSpD→MinHP IVs"];
+        window.__simCSV = [];
+        window.__simCSV.push(csvHeaders.map(h => `"${h.replace(/"/g, '""')}"`).join(","));
+
+        const selectedIndices = Array.from(hsel.selectedOptions).map(o=>Number(o.value));
+        if(selectedIndices.length===0) { alert('En az bir horde seçin.'); loading.style.display = 'none'; return; }
+
+        let overallProcessed = 0;
+        const aggregatedResults = [];
+
+        selectedIndices.forEach(idx => {
+            const h = HORDES[idx];
+            const groups = {};
+            h.pok.forEach(p => {
+                if (!groups[p.n]) groups[p.n] = { levels: [], mine: p.mine || null }; // mine özelliğini kontrol et
+                groups[p.n].levels.push(p.lvl);
+            });
+
+            Object.keys(groups).forEach(pokeName => {
+                overallProcessed++;
+                const group = groups[pokeName];
+                const uniqueLevels = [...new Set(group.levels)].sort((a,b) => a - b);
+                const minLevel = uniqueLevels[0];
+                const maxLevel = uniqueLevels[uniqueLevels.length - 1];
+                const base = BASE_STATS[pokeName];
+                if(!base){ console.warn(`BASE_STATS eksik: ${pokeName}`); return; } // Eksik base stat uyarısı
+
+                let groupSurviveCount = 0; // Toplam hayatta kalan Seviye/IV/Nature sayısı
+                let groupTotalPossibleCombos = 0; // Toplam olası Seviye/IV/Nature sayısı
+                let groupMinRemHP = null; let groupTotalHPMin = null;
+                let groupMaxRemHP = null; let groupTotalHPMax = null;
+                let groupGlobalMinDmg = Infinity; let groupGlobalMaxDmg = -Infinity;
+                let groupMaxHpMinSpd = null; let groupMaxSpdMinHp = null; let groupBalanced = null;
+                let allLevelsInRange = [];
+
+                for (let lvl = minLevel; lvl <= maxLevel; lvl++) { allLevelsInRange.push(lvl); }
+
+                allLevelsInRange.forEach(currentLevel => {
+                    // Bu seviyedeki toplam kombinasyon sayısı (IV * 25 Nature)
+                    groupTotalPossibleCombos += 32 * 32 * NATURE_COUNTS.total;
+
+                    let currentMaxHpMinSpd = null; let currentMaxSpdMinHp = null; let currentBalanced = null;
+
+                    for(let hpIV=0; hpIV<=31; hpIV++){ for(let spdIV=0; spdIV<=31; spdIV++){
+                        const defHP = calcHP(base.hp, hpIV, 0, currentLevel);
+                        let survivedThisIVSet = false; // Strateji için
+                        let minRemHpThisIVCombo = Infinity;
+                        let maxRemHpThisIVCombo = -Infinity;
+
+                        // Her bir Nature çarpanı için hesapla
+                        for (const [natureType, multiplier] of Object.entries(targetNatureMultipliers)) {
+                            const defSpDef = calcOther(base.spdef, spdIV, 0, currentLevel, multiplier);
+                            const dmgMin = damageGiven(attackerSpAtk, defSpDef, power, atkLevel, itemMult, minRatio, aoeMult);
+                            const dmgMax = damageGiven(attackerSpAtk, defSpDef, power, atkLevel, itemMult, maxRatio, aoeMult);
+
+                            groupGlobalMinDmg = Math.min(groupGlobalMinDmg, dmgMin);
+                            groupGlobalMaxDmg = Math.max(groupGlobalMaxDmg, dmgMax);
+
+                            if(dmgMax < defHP){ // Bu Seviye/IV/Nature kombinasyonu hayatta kaldı mı?
+                                // İlgili nature grubundaki nature sayısı kadar sayaca ekle
+                                if (natureType === 'plus') groupSurviveCount += NATURE_COUNTS.plus_spdef;
+                                else if (natureType === 'neutral') groupSurviveCount += NATURE_COUNTS.neutral_spdef;
+                                else if (natureType === 'minus') groupSurviveCount += NATURE_COUNTS.minus_spdef;
+
+                                survivedThisIVSet = true; // Bu IV seti en az bir nature ile kurtuldu
+
+                                const remainingHP_vs_MaxDmg = defHP - dmgMax; // Her nature için ayrı hesapla
+                                const remainingHP_vs_MinDmg = defHP - dmgMin; // Her nature için ayrı hesapla
+
+                                minRemHpThisIVCombo = Math.min(minRemHpThisIVCombo, remainingHP_vs_MaxDmg);
+                                maxRemHpThisIVCombo = Math.max(maxRemHpThisIVCombo, remainingHP_vs_MinDmg);
+                            }
+                        } // Nature çarpanı döngüsü sonu
+
+                        // Eğer bu IV seti hayatta kaldıysa, grup Min/Max HP ve Strateji IV'lerini güncelle
+                        if (survivedThisIVSet) {
+                           if (groupMinRemHP === null || minRemHpThisIVCombo < groupMinRemHP) { groupMinRemHP = minRemHpThisIVCombo; groupTotalHPMin = defHP; }
+                           if (groupMaxRemHP === null || maxRemHpThisIVCombo > groupMaxRemHP) { groupMaxRemHP = maxRemHpThisIVCombo; groupTotalHPMax = defHP; }
+
+                           if(!currentMaxHpMinSpd || hpIV > currentMaxHpMinSpd[0] || (hpIV === currentMaxHpMinSpd[0] && spdIV < currentMaxHpMinSpd[1])){ currentMaxHpMinSpd = [hpIV, spdIV]; }
+                           if(!currentMaxSpdMinHp || spdIV > currentMaxSpdMinHp[1] || (spdIV === currentMaxSpdMinHp[1] && hpIV < currentMaxSpdMinHp[0])){ currentMaxSpdMinHp = [hpIV, spdIV]; }
+                           const diff = Math.abs(hpIV - spdIV); if(!currentBalanced || diff < Math.abs(currentBalanced[0] - currentBalanced[1])){ currentBalanced = [hpIV, spdIV]; }
+                        }
+                    }} // IV döngüleri sonu
+
+                    // Strateji IV'lerini grubunkine ata (son seviyeninki geçerli olur)
+                    groupMaxHpMinSpd = currentMaxHpMinSpd;
+                    groupMaxSpdMinHp = currentMaxSpdMinHp;
+                    groupBalanced = currentBalanced;
+
+                }); // Seviye döngüsü sonu
+
+                aggregatedResults.push({
+                    key: h.key, name: pokeName, mine: group.mine,
+                    minLevel: minLevel, maxLevel: maxLevel,
+                    surviveCount: groupSurviveCount, totalCombos: groupTotalPossibleCombos,
+                    minRemHP: groupMinRemHP, totalHPMin: groupTotalHPMin,
+                    maxRemHP: groupMaxRemHP, totalHPMax: groupTotalHPMax,
+                    minDmg: groupGlobalMinDmg, maxDmg: groupGlobalMaxDmg,
+                    stratBalanced: groupBalanced, stratMaxHP: groupMaxHpMinSpd, stratMaxSpD: groupMaxSpdMinHp
+                });
+            }); // Grup döngüsü sonu
+        }); // Seçili horde döngüsü sonu
+
+        // 3. Toplu sonuçları tabloya yazdır
+        aggregatedResults.forEach(res => {
+            const percent = res.totalCombos > 0 ? (res.surviveCount / res.totalCombos) * 100 : 0;
+            let levelStr = res.minLevel === res.maxLevel ? `${res.minLevel}` : `${res.minLevel}-${res.maxLevel}`;
+
+            // ✅ DÜZELTME (OHKO Metni)
+            let minHP_str_html = '<span class="hp-ohko">OHKO</span>';
+            let minHP_csv = "OHKO"; let minPerc_csv = "0%";
+            // Min Kalan HP'nin null olmadığını ve > 0 olduğunu kontrol et
+            if (res.minRemHP !== null && res.minRemHP > 0 && res.totalHPMin !== null && res.totalHPMin > 0) {
+                 const minPerc = (res.minRemHP / res.totalHPMin) * 100;
+                 minHP_str_html = createHPBar(res.minRemHP, minPerc);
+                 minHP_csv = res.minRemHP;
+                 minPerc_csv = minPerc.toFixed(1) + "%";
+            } // Eğer minRemHP null veya <= 0 ise OHKO kalır
+
+            let maxHP_str_html = '<span class="hp-ohko">OHKO</span>';
+            let maxHP_csv = "OHKO"; let maxPerc_csv = "0%";
+            if (res.maxRemHP !== null && res.maxRemHP > 0 && res.totalHPMax !== null && res.totalHPMax > 0) {
+                const maxPerc = (res.maxRemHP / res.totalHPMax) * 100;
+                maxHP_str_html = createHPBar(res.maxRemHP, maxPerc);
+                maxHP_csv = res.maxRemHP;
+                maxPerc_csv = maxPerc.toFixed(1) + "%";
+            }
+
+            const tr = document.createElement('tr');
+            const tdKey = document.createElement('td'); tdKey.textContent = res.key;
+            const tdName = document.createElement('td'); tdName.innerHTML = `${res.mine ? '💎 ' : ''}${escapeHtml(res.name)}`;
+            const tdLvl = document.createElement('td'); tdLvl.textContent = levelStr;
+            const tdSurvive = document.createElement('td'); tdSurvive.textContent = `${res.surviveCount}/${res.totalCombos}`;
+            const tdPercent = document.createElement('td'); tdPercent.innerHTML = `<strong>${percent.toFixed(1)}%</strong>`;
+            const tdMinHP = document.createElement('td'); tdMinHP.innerHTML = minHP_str_html;
+            const tdMaxHP = document.createElement('td'); tdMaxHP.innerHTML = maxHP_str_html;
+            const tdMinDmg = document.createElement('td'); tdMinDmg.textContent = res.minDmg === Infinity ? '-' : res.minDmg; tdMinDmg.style.cssText = "color:#ff9800;font-weight:bold";
+            const tdMaxDmg = document.createElement('td'); tdMaxDmg.textContent = res.maxDmg === -Infinity ? '-' : res.maxDmg; tdMaxDmg.style.cssText = "color:#f44336;font-weight:bold";
+            const tdStratB = document.createElement('td'); tdStratB.innerHTML = res.stratBalanced ? `<span class="strategy-badge strat-balanced">${res.stratBalanced[0]},${res.stratBalanced[1]}</span>`:'-';
+            const tdStratHP = document.createElement('td'); tdStratHP.innerHTML = res.stratMaxHP ? `<span class="strategy-badge strat-maxhp">${res.stratMaxHP[0]},${res.stratMaxHP[1]}</span>`:'-';
+            const tdStratSpD = document.createElement('td'); tdStratSpD.innerHTML = res.stratMaxSpD ? `<span class="strategy-badge strat-maxspdef">${res.stratMaxSpD[0]},${res.stratMaxSpD[1]}</span>`:'-';
+
+            tr.append(tdKey, tdName, tdLvl, tdSurvive, tdPercent, tdMinHP, tdMaxHP, tdMinDmg, tdMaxDmg, tdStratB, tdStratHP, tdStratSpD);
+            tbody.appendChild(tr);
+
+            const csvRow = [ res.key, `${res.mine ? '💎 ' : ''}${res.name}`, levelStr, res.surviveCount, res.totalCombos, percent.toFixed(1)+"%", minHP_csv, minPerc_csv, maxHP_csv, maxPerc_csv, res.minDmg === Infinity ? '-' : res.minDmg, res.maxDmg === -Infinity ? '-' : res.maxDmg, res.stratBalanced ? `${res.stratBalanced[0]},${res.stratBalanced[1]}`:"-", res.stratMaxHP ? `${res.stratMaxHP[0]},${res.stratMaxHP[1]}`:"-", res.stratMaxSpD ? `${res.stratMaxSpD[0]},${res.stratMaxSpD[1]}`:"-" ];
+            window.__simCSV.push(csvRow.map(v => { const strV = String(v); if (strV.includes(',') || strV.includes('\n') || strV.includes('"')) { return `"${strV.replace(/"/g, '""')}"`; } return strV; }).join(","));
+        });
+
+        // 4. Öneri kutusunu doldur (Yeni mantıkla)
+        const suggestionTitleUnfiltered = document.getElementById('lang-tr-suggestion-unfiltered-title');
+        const suggestionTitleFiltered = document.getElementById('lang-tr-suggestion-title');
+        const suggestionNone = document.getElementById('lang-tr-suggestion-none');
+
+        // Önce tüm başlıkları gizle/deaktif et
+        suggestionTitleUnfiltered.classList.remove('active');
+        suggestionTitleFiltered.classList.remove('active');
+        suggestionNone.classList.remove('active');
+
+
+        if (aggregatedResults.length > 0) { // Sadece sonuç varsa göster
+             suggestionBox.style.display = 'block'; // Kutuyu göster
+
+             if (filtersEnabled) {
+                 const idealHordes = aggregatedResults.filter(r => r.totalCombos > 0 && (r.surviveCount / r.totalCombos * 100) >= filterMin && (r.surviveCount / r.totalCombos * 100) <= filterMax);
+                 idealHordes.sort((a, b) => (a.surviveCount / a.totalCombos) - (b.surviveCount / b.totalCombos));
+
+                 if (idealHordes.length > 0) {
+                     const topHordes = idealHordes.slice(0, Math.min(5, idealHordes.length));
+                     suggestionText.innerHTML = topHordes.map((h,i) => `<strong>${i+1}.</strong> ${escapeHtml(h.key)} (${escapeHtml(h.name)}) <span style="color:#1b5e20;font-weight:bold">(${(h.surviveCount / h.totalCombos * 100).toFixed(1)}%)</span>`).join(' • ');
+                     suggestionTitleFiltered.classList.add('active'); // Filtreli başlığı göster
+                 } else {
+                     suggestionText.innerHTML = '';
+                     suggestionNone.classList.add('active'); // 'Bulunamadı' göster
+                 }
+             } else { // Filtre etkin DEĞİLSE, hayatta kalan içeren en düşük yüzdelileri göster
+                  // Sıfırdan büyük yüzdeli olanları filtrele
+                  const survivingHordes = aggregatedResults.filter(r => r.surviveCount > 0 && r.totalCombos > 0);
+                  // Yüzdeye göre artan sırala
+                  survivingHordes.sort((a, b) => (a.surviveCount / a.totalCombos) - (b.surviveCount / b.totalCombos));
+
+                  const topUnfilteredHordes = survivingHordes.slice(0, Math.min(5, survivingHordes.length));
+
+                  if (topUnfilteredHordes.length > 0) {
+                      suggestionText.innerHTML = topUnfilteredHordes.map((h,i) => `<strong>${i+1}.</strong> ${escapeHtml(h.key)} (${escapeHtml(h.name)}) <span style="color:#1b5e20;font-weight:bold">(${(h.surviveCount / h.totalCombos * 100).toFixed(1)}%)</span>`).join(' • ');
+                      suggestionTitleUnfiltered.classList.add('active'); // Filtresiz başlığı göster
+                  } else {
+                      // Hayatta kalan içeren hiç horde yoksa
+                      suggestionText.innerHTML = '';
+                      suggestionNone.classList.add('active'); // 'Bulunamadı' göster
+                  }
+             }
+        } // aggregatedResults.length > 0 sonu
+
+
+        summary.innerHTML = `<i class="fas fa-check-circle"></i> Tamamlandı — <strong>${overallProcessed}</strong> Pokémon grubu analiz edildi<br><small style="opacity:0.9">Meowth SpA: ${attackerSpAtk} | AoE: ${isAoE ? GAME_CONSTANTS.AOE_MULTIPLIER : '1.0'} | Power: ${power}</small>`;
+        loading.style.display = 'none';
+      }, 200);
+    }
+
+    function downloadCSV(){ /* ... Öncekiyle aynı ... */ if(!window.__simCSV || window.__simCSV.length<=1){ alert('Önce hesaplama yapın.'); return; } const csv = window.__simCSV.join("\n"); const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='meowth_horde_aoe_sim.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); }
+
+    // switchLang kaldırıldı
+
+    let currentSort = {column: -1, direction: 'asc'};
+
+    // --- TÜM EVENT LISTENERS ---
+
+    // Filtreler için listener kaldırıldı (tek input seti var)
+
+    document.getElementById('runBtn').addEventListener('click', runSimulation);
+    document.getElementById('downloadBtn').addEventListener('click', downloadCSV);
+    document.getElementById('toggleDetailsBtn').addEventListener('click', function() { /* ... Öncekiyle aynı ... */ const details = document.getElementById('detailedExplanation');const toggle = document.getElementById('lang-tr-toggle'); if (details.style.display === 'none' || details.style.display === '') { details.style.display = 'block'; toggle.innerHTML = 'Detaylı Açıklamayı Gizle <i class="fas fa-chevron-up"></i>'; } else { details.style.display = 'none'; toggle.innerHTML = 'Detaylı Açıklamayı Göster <i class="fas fa-chevron-down"></i>'; } });
+    document.getElementById('enableFilters').addEventListener('change', function() { /* ... Öncekiyle aynı ... */ const filterDiv = document.querySelector('.filter-inputs');const icon = this.parentElement.querySelector('i');if (this.checked) {filterDiv.style.display = 'grid';icon.classList.replace('fa-toggle-off', 'fa-toggle-on');} else {filterDiv.style.display = 'none';icon.classList.replace('fa-toggle-on', 'fa-toggle-off'); /* Öneri kutusunu gizlemeye gerek yok */ } });
+
+    // Sıralama fonksiyonu güncellendi
+    document.querySelector('#resultsTable').addEventListener('click', (e) => { /* ... Öncekiyle aynı sıralama mantığı ... */
+      const th = e.target.closest('th'); if(!th || !th.dataset.sort) return;
+      const sortCol = parseInt(th.dataset.sort); const sortType = th.dataset.type;
+      const tbody = document.querySelector('#resultsTable tbody'); const rows = Array.from(tbody.querySelectorAll('tr'));
+      if(currentSort.column === sortCol){ currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc'; } else { currentSort.column = sortCol; currentSort.direction = 'asc'; }
+      document.querySelectorAll('#resultsTable th').forEach(h => { h.classList.remove('sort-asc', 'sort-desc'); }); th.classList.add(currentSort.direction === 'asc' ? 'sort-asc' : 'sort-desc');
+      rows.sort((a, b) => { let aValText = a.cells[sortCol]?.textContent?.trim() || ''; let bValText = b.cells[sortCol]?.textContent?.trim() || ''; let aVal, bVal;
+        if (sortCol === 5 || sortCol === 6) { let aText = a.cells[sortCol].querySelector('.hp-bar-text')?.textContent.trim() || aValText; let bText = b.cells[sortCol].querySelector('.hp-bar-text')?.textContent.trim() || bValText; if (aText.includes('OHKO')) aVal = -Infinity; else { let aParts = aText.split(' '); aVal = (aParts.length > 0) ? parseFloat(aParts[0]) : -Infinity;} if (bText.includes('OHKO')) bVal = -Infinity; else { let bParts = bText.split(' '); bVal = (bParts.length > 0) ? parseFloat(bParts[0]) : -Infinity;} }
+        else if (sortCol >= 9 && sortCol <= 11) { aVal = -Infinity; bVal = -Infinity; if(aValText !== '-') { let parts = aValText.split(','); if(parts.length === 2) aVal = parseFloat(parts[0]) + parseFloat(parts[1]);} if(bValText !== '-') { let parts = bValText.split(','); if(parts.length === 2) bVal = parseFloat(parts[0]) + parseFloat(parts[1]);} }
+        else if (sortType === 'number') { if (sortCol === 3 && aValText.includes('/')) { let aParts = aValText.split('/'); aVal = aParts.length > 0 ? parseFloat(aParts[0]) : -Infinity; } else { aVal = aValText.replace('%','').replace('💎 ',''); aVal = aVal === '-' ? -Infinity : parseFloat(aVal); } if (sortCol === 3 && bValText.includes('/')) { let bParts = bValText.split('/'); bVal = bParts.length > 0 ? parseFloat(bParts[0]) : -Infinity; } else { bVal = bValText.replace('%','').replace('💎 ',''); bVal = bVal === '-' ? -Infinity : parseFloat(bVal); } }
+        else { aVal = aValText.replace('💎 ',''); bVal = bValText.replace('💎 ',''); }
+        if (sortType === 'number' || sortCol === 5 || sortCol === 6 || (sortCol >= 9 && sortCol <= 11)) { aVal = isNaN(aVal) ? -Infinity : aVal; bVal = isNaN(bVal) ? -Infinity : bVal; return currentSort.direction === 'asc' ? aVal - bVal : bVal - aVal; }
+        else { return currentSort.direction === 'asc' ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal); }
+      });
+      rows.forEach(row => tbody.appendChild(row));
+    });
+
+    // --- BAŞLANGIÇ ---
+    populateHordeSelect();
+    document.getElementById('info-aoe').textContent = GAME_CONSTANTS.AOE_MULTIPLIER;
+    document.getElementById('info-base-spa').textContent = GAME_CONSTANTS.MEOWTH_BASE_SPA;
+
+    // BASE_STATS içinde eksik olanları kontrol et ve uyar
+    HORDES.forEach(h => {
+        h.pok.forEach(p => {
+            if (!BASE_STATS[p.n]) {
+                console.warn(`Uyarı: BASE_STATS içinde "${p.n}" için veri bulunamadı. Lütfen ekleyin.`);
+            }
+        });
+    });
+
+}); // DOMContentLoaded sonu
+</script>
+</body>
+</html>
