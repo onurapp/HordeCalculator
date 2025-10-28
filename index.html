@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="utf-8"/>
-    <title>Kanto Horde — Meowth AoE Simülatörü (Nihai v8 - Akıllı Öneri)</title>
+    <title>Kanto Horde — Meowth AoE Simulator (Final v8 - Smart Suggestions)</title>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-/* ... [Stiller öncekiyle aynı] ... */
+/* ... [Styles remain the same as before] ... */
 body { font-family: Arial,sans-serif; margin:20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color:#111; }
 .main-container { max-width:1800px; margin:0 auto; }
 h1 { color:#fff; margin:0 0 20px; display:flex; align-items:center; gap:15px; text-shadow:0 2px 4px rgba(0,0,0,0.2); flex-wrap:wrap;}
@@ -79,32 +79,32 @@ tr:hover{background-color:#e8f5e9;}
 
 <div class="main-container">
 
-<h1><i class="fas fa-cat"></i> Kanto Horde — Meowth AoE Simülatörü <i class="fas fa-calculator"></i></h1>
+<h1><i class="fas fa-cat"></i> Kanto Horde — Meowth AoE Simulator <i class="fas fa-calculator"></i></h1>
 
 <div class="explanation-box">
     <p class="simple-desc" id="lang-tr-simple">
-        <i class="fas fa-bullseye"></i> <strong>Amaç:</strong> Bu araç, AoE (Hyper Voice) saldırısı kullanan Meowth'unuzun, belirli bir 'horde'daki (sürüdeki) hangi Pokémon'ları TEK ATAMAYACAĞINI (OHKO) hesaplar.
+        <i class="fas fa-bullseye"></i> <strong>Goal:</strong> This tool calculates which Pokémon in a selected horde your Meowth using an AoE (Hyper Voice) attack will NOT be able to one-hit KO (OHKO).
     </p>
 
     <a href="javascript:void(0)" class="toggle-details" id="toggleDetailsBtn">
-        <span id="lang-tr-toggle">Detaylı Açıklamayı Göster <i class="fas fa-chevron-down"></i></span>
+        <span id="lang-tr-toggle">Show Detailed Explanation <i class="fas fa-chevron-down"></i></span>
     </a>
 
     <div class="detailed-desc" id="detailedExplanation">
         <div id="lang-tr-detailed">
-            <p>Bu simülatör, PokeMMO'da 'horde' avlarken yüksek IV (Özellikle HP ve Sp.Def) değerlerine sahip Pokémon'ları yakalamak için kullanılır.</p>
+            <p>This simulator is used while horde hunting in PokeMMO to catch Pokémon with high IVs (especially HP and Sp.Def).</p>
             <ul>
-                <li style="background-color:#fff3cd;padding:5px;border-radius:4px;"><strong><i class="fas fa-gem"></i> 💎 Değerli Maden Alanı:</strong> Bu ikon, o Pokémon'un EV kazancı (örn: Sp.Def), rekabetçi rolü (örn: Tank) ve bu filtrenin amacı (yüksek HP/Sp.Def) için **mükemmel bir kesişim kümesi** sunduğunu gösterir.</li>
-                <li><strong>Nasıl Çalışır:</strong> Meowth'unuzun değerlerini girersiniz. Araç, seçtiğiniz 'horde'daki her Pokémon'un olası tüm seviyeleri için 32x32 IV kombinasyonunu ve 25 farklı Nature'ı (Toplam Seviye Sayısı x 1024 x 25 = **25600** kombinasyon) simüle eder.</li>
-                <li><strong>Sonuç:</strong> Tablo, tüm bu olası Seviye/IV/Nature kombinasyonlarından kaçının (% kaçının) Meowth'unuzun maksimum AoE hasarından sağ kurtulacağını gösterir.</li>
-                <li><strong>Neden Önemli:</strong> % değeri ne kadar düşükse, hayatta kalan Pokémon'un o kadar yüksek IV'lere sahip olma olasılığı artar.</li>
-                <li><strong>Kalan HP Sütunları:</strong> Bu sütunlar, hayatta kalan kombinasyonlar arasındaki en "kıl payı" kurtulan (Min Kalan HP) ve en "rahat" kurtulan (Max Kalan HP) senaryoları gösterir.</li>
-                <li style="background-color:#e3f2fd;padding:5px;border-radius:4px;"><strong><i class="fas fa-star"></i> Elit Filtre İpucu:</strong>
-                    "İdeal Filtre %" aralığını kullanarak istediğiniz filtreyi ayarlayın.
+                <li style="background-color:#fff3cd;padding:5px;border-radius:4px;"><strong><i class="fas fa-gem"></i> 💎 Treasure Spot:</strong> This icon marks Pokémon that offer a <strong>perfect overlap</strong> between their EV yield (e.g., Sp.Def), their competitive role (e.g., Tank), and the purpose of this filter (high HP/Sp.Def).</li>
+                <li><strong>How It Works:</strong> Enter your Meowth's values. The tool simulates all 32×32 IV combinations and 25 different natures for every possible level of each Pokémon in the selected horde (Total Levels × 1024 × 25 = <strong>25,600</strong> combinations).</li>
+                <li><strong>Result:</strong> The table shows how many (and what percentage) of those Level/IV/Nature combinations survive your Meowth's maximum AoE damage.</li>
+                <li><strong>Why It Matters:</strong> The lower the percentage, the more likely the surviving Pokémon has very high IVs.</li>
+                <li><strong>Remaining HP Columns:</strong> These columns highlight the closest survival (Min Remaining HP) and the most comfortable survival (Max Remaining HP) among all surviving combinations.</li>
+                <li style="background-color:#e3f2fd;padding:5px;border-radius:4px;"><strong><i class="fas fa-star"></i> Elite Filter Tip:</strong>
+                    Use the "Ideal Filter %" range to decide what you want to leave alive.
                     <ul>
-                        <li>5'li bir horde'da (örn: Meowth) **1 Pokémon** kalsın istiyorsanız: `Min: 1` - `Max: 20` (1/5 = 20%)</li>
-                        <li>3'lü bir horde'da (örn: Zubat) **1 Pokémon** kalsın istiyorsanız: `Min: 1` - `Max: 33` (1/3 = 33%)</li>
-                        <li>5'li bir horde'da **1-2 Pokémon** kalsın istiyorsanız: `Min: 1` - `Max: 40` (2/5 = 40%)</li>
+                        <li>If you want <strong>1 Pokémon</strong> to survive in a 5-Pokémon horde (e.g., Meowth): <code>Min: 1</code> – <code>Max: 20</code> (1/5 = 20%)</li>
+                        <li>If you want <strong>1 Pokémon</strong> to survive in a 3-Pokémon horde (e.g., Zubat): <code>Min: 1</code> – <code>Max: 33</code> (1/3 = 33%)</li>
+                        <li>If you want <strong>1–2 Pokémon</strong> to survive in a 5-Pokémon horde: <code>Min: 1</code> – <code>Max: 40</code> (2/5 = 40%)</li>
                     </ul>
                 </li>
             </ul>
@@ -114,15 +114,15 @@ tr:hover{background-color:#e8f5e9;}
 
 <div class="description" id="lang-tr">
     <i class="fas fa-info-circle"></i>
-    AoE çarpanı: <span class="stat-highlight">0.75</span> (%25 azaltma). Hesaplama deterministiktir, rastgelelik (damage roll) yoktur. <br>
-    <i class="fas fa-chart-line"></i> Min ratio = <strong>0.85</strong> / Max ratio = <strong>1.00</strong> — Hasar bu iki aralıkta hesaplanır (AoE çarpanı bu değerlere eklenir).
+    AoE multiplier: <span class="stat-highlight">0.75</span> (25% reduction). Calculations are deterministic; there is no randomness (damage roll). <br>
+    <i class="fas fa-chart-line"></i> Min ratio = <strong>0.85</strong> / Max ratio = <strong>1.00</strong> — Damage is evaluated across these bounds (the AoE multiplier is applied to them).
 </div>
 
 
 <div class="grid">
 
 <div class="card">
-    <h3 id="lang-tr-attacker"><i class="fas fa-cog"></i> Saldırgan Meowth'un Değerleri</h3>
+    <h3 id="lang-tr-attacker"><i class="fas fa-cog"></i> Attacking Meowth Stats</h3>
 
     <div id="lang-tr-form">
         <label><i class="fas fa-level-up-alt"></i> Level</label>
@@ -136,74 +136,74 @@ tr:hover{background-color:#e8f5e9;}
           <option value="quiet">Quiet (SpA ↑ / Speed ↓)</option>
           <option value="spatk_down">SpA ↓</option>
         </select>
-        <label><i class="fas fa-bolt"></i> Sp. Atk IV/EV (örn: 31/252)</label>
+        <label><i class="fas fa-bolt"></i> Sp. Atk IV/EV (e.g., 31/252)</label>
         <input id="atkIVs" type="text" value="31/252" placeholder="IV/EV">
         <label><i class="fas fa-fist-raised"></i> Move Power</label>
         <input id="movePower" type="number" value="90" placeholder="90 (Hyper Voice)">
-        <label><i class="fas fa-gem"></i> Eşya</label>
+        <label><i class="fas fa-gem"></i> Held Item</label>
         <select id="itemMult">
-            <option value="1.0" selected>Yok</option>
+            <option value="1.0" selected>None</option>
             <option value="1.2">Silk Scarf</option>
         </select>
         <label class="checkbox-label">
             <input id="isAoE" type="checkbox" checked>
-            <span><i class="fas fa-expand-arrows-alt"></i> Hareket bir AoE (AoE çarpanı uygulanacak)</span>
+            <span><i class="fas fa-expand-arrows-alt"></i> Move is AoE (apply AoE multiplier)</span>
         </label>
         </div>
 
     <div class="info-badge">
-        <i class="fas fa-lightbulb"></i> AoE çarpanı = <span id="info-aoe">0.75</span> | Meowth Base SpA = <span id="info-base-spa">40</span>
+        <i class="fas fa-lightbulb"></i> AoE multiplier = <span id="info-aoe">0.75</span> | Meowth Base SpA = <span id="info-base-spa">40</span>
     </div>
 
     <label class="checkbox-label" style="background-color: #f5f5f5; padding: 10px; border-radius: 8px; margin-top: 15px;">
         <input id="enableFilters" type="checkbox">
-        <span id="lang-tr-enable-filter"><i class="fas fa-toggle-off"></i> İdeal Filtrelemeyi Etkinleştir</span>
+        <span id="lang-tr-enable-filter"><i class="fas fa-toggle-off"></i> Enable Ideal Filtering</span>
     </label>
 
     <div class="filter-inputs">
         <div>
-            <label><i class="fas fa-filter"></i> İdeal Filtre Min %</label>
+            <label><i class="fas fa-filter"></i> Ideal Filter Min %</label>
             <input id="filterMin" type="number" value="1" min="0" max="100">
         </div>
         <div>
-            <label><i class="fas fa-percent"></i> İdeal Filtre Max %</label>
+            <label><i class="fas fa-percent"></i> Ideal Filter Max %</label>
             <input id="filterMax" type="number" value="30" min="0" max="100">
         </div>
     </div>
 
 
     <div class="horde-select-container">
-        <label id="lang-tr-horde"><i class="fas fa-map-marker-alt"></i> Horde seç (Ctrl/Shift çoklu seçer)</label>
+        <label id="lang-tr-horde"><i class="fas fa-map-marker-alt"></i> Select horde(s) (Ctrl/Shift for multi-select)</label>
         <select id="hordeSelect" multiple size="10"></select>
     </div>
 
     <div class="button-group">
         <button id="runBtn">
-            <span id="lang-tr-run"><i class="fas fa-play-circle"></i> Hesapla</span>
+            <span id="lang-tr-run"><i class="fas fa-play-circle"></i> Run Simulation</span>
         </button>
         <button id="downloadBtn">
-            <span id="lang-tr-csv"><i class="fas fa-download"></i> CSV İndir</span>
+            <span id="lang-tr-csv"><i class="fas fa-download"></i> Download CSV</span>
         </button>
     </div>
 
 </div>
 
 <div class="card">
-    <h3 id="lang-tr-results"><i class="fas fa-chart-pie"></i> Sonuçlar</h3>
+    <h3 id="lang-tr-results"><i class="fas fa-chart-pie"></i> Results</h3>
 
     <div class="summary-box" id="summary">
-        <span id="lang-tr-summary-wait"><i class="fas fa-hourglass-half"></i> Henüz hesaplanmadı.</span>
+        <span id="lang-tr-summary-wait"><i class="fas fa-hourglass-half"></i> No simulation run yet.</span>
     </div>
 
     <div class="loading" id="loading">
-        <span id="lang-tr-loading"><i class="fas fa-spinner"></i> Simülasyon yapılıyor...</span>
+        <span id="lang-tr-loading"><i class="fas fa-spinner"></i> Running simulation...</span>
     </div>
 
     <div class="suggestion-box" id="autoHordeSuggestions">
         <i class="fas fa-lightbulb"></i>
-        <strong id="lang-tr-suggestion-unfiltered-title">En Düşük Ort. Yüzdeli Hordeler (Hayatta Kalan İçeren):</strong>
-        <strong id="lang-tr-suggestion-title">İdeal Filtreler (Düşük % = İyi):</strong>
-        <strong id="lang-tr-suggestion-none" style="color:#c62828;">Uygun horde bulunamadı. Hasarınızı veya filtre aralığınızı ayarlayın.</strong>
+        <strong id="lang-tr-suggestion-unfiltered-title">Lowest average percentage hordes (with survivors):</strong>
+        <strong id="lang-tr-suggestion-title">Ideal filters (Lower % = Better):</strong>
+        <strong id="lang-tr-suggestion-none" style="color:#c62828;">No suitable horde found. Adjust your damage or filter range.</strong>
         <span id="suggestionText"></span>
     </div>
 
@@ -212,15 +212,15 @@ tr:hover{background-color:#e8f5e9;}
         <table id="resultsTable">
             <thead id="lang-tr-thead">
                 <tr>
-                    <th data-sort="0" data-type="text">Konum <i class="fas fa-sort"></i></th>
+                    <th data-sort="0" data-type="text">Location <i class="fas fa-sort"></i></th>
                     <th data-sort="1" data-type="text">Pokémon <i class="fas fa-sort"></i></th>
-                    <th data-sort="2" data-type="text">Seviye Aralığı <i class="fas fa-sort"></i></th>
-                    <th data-sort="3" data-type="number">Hayatta <i class="fas fa-sort"></i></th>
-                    <th data-sort="4" data-type="number">% <i class="fas fa-sort"></i></th>
-                    <th data-sort="5" data-type="number">Min Kalan HP <i class="fas fa-sort"></i></th>
-                    <th data-sort="6" data-type="number">Max Kalan HP <i class="fas fa-sort"></i></th>
-                    <th data-sort="7" data-type="number">Min Dmg <i class="fas fa-sort"></i></th>
-                    <th data-sort="8" data-type="number">Max Dmg <i class="fas fa-sort"></i></th>
+                    <th data-sort="2" data-type="text">Level Range <i class="fas fa-sort"></i></th>
+                    <th data-sort="3" data-type="number">Survivors <i class="fas fa-sort"></i></th>
+                    <th data-sort="4" data-type="number">Survival % <i class="fas fa-sort"></i></th>
+                    <th data-sort="5" data-type="number">Min Remaining HP <i class="fas fa-sort"></i></th>
+                    <th data-sort="6" data-type="number">Max Remaining HP <i class="fas fa-sort"></i></th>
+                    <th data-sort="7" data-type="number">Min Damage <i class="fas fa-sort"></i></th>
+                    <th data-sort="8" data-type="number">Max Damage <i class="fas fa-sort"></i></th>
                     <th data-sort="9" data-type="text">HP≈SpD <i class="fas fa-sort"></i></th>
                     <th data-sort="10" data-type="text">MaxHP→MinSpD <i class="fas fa-sort"></i></th>
                     <th data-sort="11" data-type="text">MaxSpD→MinHP <i class="fas fa-sort"></i></th>
@@ -234,24 +234,24 @@ tr:hover{background-color:#e8f5e9;}
 </div>
 
 <div class="methodology">
-    <h3 id="lang-tr-methodology"><i class="fas fa-calculator-alt"></i> Hesaplama Metodolojisi</h3>
+    <h3 id="lang-tr-methodology"><i class="fas fa-calculator-alt"></i> Calculation Methodology</h3>
 
     <div id="lang-tr-methodology-desc">
         <ul>
-            <li><strong>Saldıran (Meowth) Sp.Atk:</strong> <code>Stat = floor( ( ( (Base+IV)*2 + floor(EV/4) ) * Lvl/100 ) + 5 ) * Nature</code></li>
-            <li><strong>Savunan (Hedef) HP:</strong> <code>HP = floor( ( (Base+IV)*2 + floor(EV/4) ) * Lvl/100 ) + Lvl + 10</code> (EV=0)</li>
-            <li><strong>Savunan (Hedef) Sp.Def:</strong> <code>Stat = floor( ( ( (Base+IV)*2 + floor(EV/4) ) * Lvl/100 ) + 5 ) * Nature</code> (EV=0, Nature 25 farklı olasılığa göre değişir)</li>
-            <li><strong>Hasar Formülü:</strong> <code>Dmg = floor( ( ( ( (2*Lvl/5+2) * Power * (Atk/Def) ) / 50 ) + 2 ) * Modifiers</code></li>
-            <li><strong>Hayatta Kalma Şartı:</strong> Pokémon, <code>Max Hasar < Hedef HP</code> olduğunda hayatta kalır. (Seviye Aralığı x 1024 IV x 25 Nature kombinasyonu için test edilir).</li>
-            <li><strong>Min Kalan HP:</strong> Hayatta kalan <strong>tüm</strong> kombinasyonlar arasında, <code>(Kendi HP'si - Yediği Max Hasar)</code> değeri <strong>en düşük</strong> olanın kalan canı. (≤ 0 ise "OHKO" yazılır.)</li>
-            <li><strong>Max Kalan HP:</strong> Hayatta kalan <strong>tüm</strong> kombinasyonlar arasında, <code>(Kendi HP'si - Yediği Min Hasar)</code> değeri <strong>en yüksek</strong> olanın kalan canı.</li>
+            <li><strong>Attacker (Meowth) Sp.Atk:</strong> <code>Stat = floor( ( ( (Base+IV)*2 + floor(EV/4) ) * Lvl/100 ) + 5 ) * Nature</code></li>
+            <li><strong>Defender (Target) HP:</strong> <code>HP = floor( ( (Base+IV)*2 + floor(EV/4) ) * Lvl/100 ) + Lvl + 10</code> (EV = 0)</li>
+            <li><strong>Defender (Target) Sp.Def:</strong> <code>Stat = floor( ( ( (Base+IV)*2 + floor(EV/4) ) * Lvl/100 ) + 5 ) * Nature</code> (EV = 0, Nature varies across 25 possibilities)</li>
+            <li><strong>Damage Formula:</strong> <code>Dmg = floor( ( ( ( (2*Lvl/5+2) * Power * (Atk/Def) ) / 50 ) + 2 ) * Modifiers</code></li>
+            <li><strong>Survival Condition:</strong> A Pokémon survives when <code>Max Damage &lt; Target HP</code>. (Evaluated for Level Range × 1024 IV × 25 Nature combinations.)</li>
+            <li><strong>Min Remaining HP:</strong> Among <strong>all</strong> surviving combinations, the remaining HP of the one with the smallest <code>(Own HP – Max Damage Taken)</code>. (If ≤ 0 it is shown as "OHKO".)</li>
+            <li><strong>Max Remaining HP:</strong> Among <strong>all</strong> surviving combinations, the remaining HP of the one with the largest <code>(Own HP – Min Damage Taken)</code>.</li>
         </ul>
     </div>
 </div>
 
 
 <div class="footer">
-    <i class="fas fa-code"></i> Candan Arkadaşım Gemini & KralMarx tarafından hazırlanan bu PokeMMO AoE hasar simülatörü hayırsız dostlara gelsin.
+    <i class="fas fa-code"></i> This PokeMMO AoE damage simulator, crafted by my dear friends Gemini & KralMarx, is dedicated to all the lovable troublemakers.
     <i class="fas fa-heart" style="color: #ff6b6b;"></i>
 </div>
 
@@ -580,7 +580,7 @@ const HORDES = [
       document.getElementById('lang-tr-suggestion-none').classList.remove('active');
 
 
-      summary.innerHTML = '<i class="fas fa-hourglass-half"></i> Hesaplanıyor...';
+      summary.innerHTML = '<i class="fas fa-hourglass-half"></i> Calculating...';
       loading.style.display = 'block';
 
       setTimeout(() => {
@@ -602,12 +602,12 @@ const HORDES = [
         // Nature çarpanları listesi (SpDef için)
         const targetNatureMultipliers = { plus: 1.1, neutral: 1.0, minus: 0.9 };
 
-        const csvHeaders = ["Konum","Pokémon","Seviye Aralığı","Hayatta Kalan Sayısı","Toplam Kombinasyon","Hayatta Kalma Yüzdesi","Min Kalan HP","Min Kalan HP Yüzdesi","Max Kalan HP","Max Kalan HP Yüzdesi","Min Hasar","Max Hasar","HP≈SpD IVs","MaxHP→MinSpD IVs","MaxSpD→MinHP IVs"];
+        const csvHeaders = ["Location","Pokémon","Level Range","Survivor Count","Total Combinations","Survival Percentage","Min Remaining HP","Min Remaining HP Percentage","Max Remaining HP","Max Remaining HP Percentage","Min Damage","Max Damage","HP≈SpD IVs","MaxHP→MinSpD IVs","MaxSpD→MinHP IVs"];
         window.__simCSV = [];
         window.__simCSV.push(csvHeaders.map(h => `"${h.replace(/"/g, '""')}"`).join(","));
 
         const selectedIndices = Array.from(hsel.selectedOptions).map(o=>Number(o.value));
-        if(selectedIndices.length===0) { alert('En az bir horde seçin.'); loading.style.display = 'none'; return; }
+        if(selectedIndices.length===0) { alert('Select at least one horde.'); loading.style.display = 'none'; return; }
 
         let overallProcessed = 0;
         const aggregatedResults = [];
@@ -627,7 +627,7 @@ const HORDES = [
                 const minLevel = uniqueLevels[0];
                 const maxLevel = uniqueLevels[uniqueLevels.length - 1];
                 const base = BASE_STATS[pokeName];
-                if(!base){ console.warn(`BASE_STATS eksik: ${pokeName}`); return; } // Eksik base stat uyarısı
+                if(!base){ console.warn(`Missing BASE_STATS entry: ${pokeName}`); return; } // Missing base stat warning
 
                 let groupSurviveCount = 0; // Toplam hayatta kalan Seviye/IV/Nature sayısı
                 let groupTotalPossibleCombos = 0; // Toplam olası Seviye/IV/Nature sayısı
@@ -798,12 +798,12 @@ const HORDES = [
         } // aggregatedResults.length > 0 sonu
 
 
-        summary.innerHTML = `<i class="fas fa-check-circle"></i> Tamamlandı — <strong>${overallProcessed}</strong> Pokémon grubu analiz edildi<br><small style="opacity:0.9">Meowth SpA: ${attackerSpAtk} | AoE: ${isAoE ? GAME_CONSTANTS.AOE_MULTIPLIER : '1.0'} | Power: ${power}</small>`;
+        summary.innerHTML = `<i class="fas fa-check-circle"></i> Completed — <strong>${overallProcessed}</strong> Pokémon groups analyzed<br><small style="opacity:0.9">Meowth SpA: ${attackerSpAtk} | AoE: ${isAoE ? GAME_CONSTANTS.AOE_MULTIPLIER : '1.0'} | Power: ${power}</small>`;
         loading.style.display = 'none';
       }, 200);
     }
 
-    function downloadCSV(){ /* ... Öncekiyle aynı ... */ if(!window.__simCSV || window.__simCSV.length<=1){ alert('Önce hesaplama yapın.'); return; } const csv = window.__simCSV.join("\n"); const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='meowth_horde_aoe_sim.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); }
+    function downloadCSV(){ /* ... Öncekiyle aynı ... */ if(!window.__simCSV || window.__simCSV.length<=1){ alert('Run the simulation first.'); return; } const csv = window.__simCSV.join("\n"); const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='meowth_horde_aoe_sim.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); }
 
     // switchLang kaldırıldı
 
@@ -815,7 +815,7 @@ const HORDES = [
 
     document.getElementById('runBtn').addEventListener('click', runSimulation);
     document.getElementById('downloadBtn').addEventListener('click', downloadCSV);
-    document.getElementById('toggleDetailsBtn').addEventListener('click', function() { /* ... Öncekiyle aynı ... */ const details = document.getElementById('detailedExplanation');const toggle = document.getElementById('lang-tr-toggle'); if (details.style.display === 'none' || details.style.display === '') { details.style.display = 'block'; toggle.innerHTML = 'Detaylı Açıklamayı Gizle <i class="fas fa-chevron-up"></i>'; } else { details.style.display = 'none'; toggle.innerHTML = 'Detaylı Açıklamayı Göster <i class="fas fa-chevron-down"></i>'; } });
+    document.getElementById('toggleDetailsBtn').addEventListener('click', function() { /* ... Öncekiyle aynı ... */ const details = document.getElementById('detailedExplanation');const toggle = document.getElementById('lang-tr-toggle'); if (details.style.display === 'none' || details.style.display === '') { details.style.display = 'block'; toggle.innerHTML = 'Hide Detailed Explanation <i class="fas fa-chevron-up"></i>'; } else { details.style.display = 'none'; toggle.innerHTML = 'Show Detailed Explanation <i class="fas fa-chevron-down"></i>'; } });
     document.getElementById('enableFilters').addEventListener('change', function() { /* ... Öncekiyle aynı ... */ const filterDiv = document.querySelector('.filter-inputs');const icon = this.parentElement.querySelector('i');if (this.checked) {filterDiv.style.display = 'grid';icon.classList.replace('fa-toggle-off', 'fa-toggle-on');} else {filterDiv.style.display = 'none';icon.classList.replace('fa-toggle-on', 'fa-toggle-off'); /* Öneri kutusunu gizlemeye gerek yok */ } });
 
     // Sıralama fonksiyonu güncellendi
@@ -845,7 +845,7 @@ const HORDES = [
     HORDES.forEach(h => {
         h.pok.forEach(p => {
             if (!BASE_STATS[p.n]) {
-                console.warn(`Uyarı: BASE_STATS içinde "${p.n}" için veri bulunamadı. Lütfen ekleyin.`);
+                console.warn(`Warning: No BASE_STATS entry found for "${p.n}". Please add it.`);
             }
         });
     });
