@@ -348,206 +348,371 @@ document.addEventListener('DOMContentLoaded', function() {
         "Weedle": {hp: 40, spdef: 20},
         "Spinarak": {hp: 40, spdef: 40},
         "Ledyba": {hp: 40, spdef: 80},
-        "Sentret": {hp: 35, spdef: 45}
+        "Sentret": {hp: 35, spdef: 45},
+        "Donphan": {hp: 90, spdef: 60},
+        "Houndour": {hp: 45, spdef: 50},
+        "Marill": {hp: 70, spdef: 50},
+        "Misdreavus": {hp: 60, spdef: 85},
+        "Murkrow": {hp: 60, spdef: 42},
+        "Phanpy": {hp: 90, spdef: 40},
+        "Pikachu": {hp: 35, spdef: 50},
+        "Piloswine": {hp: 100, spdef: 60},
+        "Primeape": {hp: 65, spdef: 70},
+        "Raticate": {hp: 55, spdef: 70},
+        "Rattata": {hp: 30, spdef: 35},
+        "Ursaring": {hp: 90, spdef: 75},
+        "Voltorb": {hp: 40, spdef: 55},
+        "Wooper": {hp: 55, spdef: 25}
     };
     // --- DÜZELTİLMİŞ BASE_STATS SONU ---
 
     // --- YENİ HORDE LİSTESİ ---
 const HORDES = [
-  { key: "Route 5", pok: [
-    { n: "Mankey", lvl: 13 }, { n: "Mankey", lvl: 16 },
-    { n: "Oddish", lvl: 13 }, { n: "Oddish", lvl: 16 }, // Night
-    { n: "Bellsprout", lvl: 13 }, { n: "Bellsprout", lvl: 16 } // Day
+  { key: "Berry Forest", pok: [
+    { n: "Golduck", lvl: 33 },
+    { n: "Golduck", lvl: 40 },
+    { n: "Hypno", lvl: 39 },
+    { n: "Hypno", lvl: 41 },
+    { n: "Slowbro", lvl: 37 },
+    { n: "Slowbro", lvl: 40 },
   ] },
-  { key: "Route 6", pok: [
-    { n: "Oddish", lvl: 13 }, { n: "Oddish", lvl: 16 }, // Night
-    { n: "Bellsprout", lvl: 13 }, { n: "Bellsprout", lvl: 16 }, // Day
-    { n: "Psyduck", lvl: 5 }, { n: "Psyduck", lvl: 20 },
-    { n: "Goldeen", lvl: 5 }, { n: "Goldeen", lvl: 20 }
+  { key: "Bond Bridge", pok: [
+    { n: "Gloom", lvl: 39 },
+    { n: "Gloom", lvl: 41 },
+    { n: "Tentacool", lvl: 30 },
+    { n: "Tentacool", lvl: 40 },
   ] },
-  { key: "Route 7", pok: [
-    { n: "Meowth", lvl: 22 }, { n: "Meowth", lvl: 24 },
-    { n: "Oddish", lvl: 22 }, { n: "Oddish", lvl: 24 }, // Night
-    { n: "Bellsprout", lvl: 22 }, { n: "Bellsprout", lvl: 24 } // Day
+  { key: "Canyon Entrance", pok: [
+    { n: "Phanpy", lvl: 46 },
+    { n: "Phanpy", lvl: 48 },
   ] },
-  { key: "Route 8", pok: [
-    { n: "Meowth", lvl: 22 }, { n: "Meowth", lvl: 24 },
-    { n: "Oddish", lvl: 22 }, { n: "Oddish", lvl: 24 }, // Night
-    { n: "Bellsprout", lvl: 22 }, { n: "Bellsprout", lvl: 24 } // Day
+  { key: "Cape Brink", pok: [
+    { n: "Golduck", lvl: 33 },
+    { n: "Golduck", lvl: 40 },
+    { n: "Slowbro", lvl: 38 },
+    { n: "Slowbro", lvl: 40 },
   ] },
-  { key: "Route 10", pok: [ { n: "Spearow", lvl: 15 }, { n: "Spearow", lvl: 17 } ] },
-  { key: "Route 12", pok: [
-    { n: "Oddish", lvl: 28 }, { n: "Oddish", lvl: 31 },
-    { n: "Gloom", lvl: 28 }, { n: "Gloom", lvl: 31 },
-    { n: "Bellsprout", lvl: 28 }, { n: "Bellsprout", lvl: 31 },
-    { n: "Weepinbell", lvl: 28 }, { n: "Weepinbell", lvl: 31 }
-  ] },
-  { key: "Route 13", pok: [
-    { n: "Oddish", lvl: 28 }, { n: "Oddish", lvl: 31 },
-    { n: "Gloom", lvl: 28 }, { n: "Gloom", lvl: 31 },
-    { n: "Bellsprout", lvl: 28 }, { n: "Bellsprout", lvl: 31 },
-    { n: "Weepinbell", lvl: 28 }, { n: "Weepinbell", lvl: 31 },
-    { n: "Ditto", lvl: 28 }, { n: "Ditto", lvl: 31 }
-  ] },
-  { key: "Route 14", pok: [
-    { n: "Oddish", lvl: 28 }, { n: "Oddish", lvl: 31 },
-    { n: "Gloom", lvl: 28 }, { n: "Gloom", lvl: 31 },
-    { n: "Bellsprout", lvl: 28 }, { n: "Bellsprout", lvl: 31 },
-    { n: "Weepinbell", lvl: 28 }, { n: "Weepinbell", lvl: 31 },
-    { n: "Ditto", lvl: 28 }, { n: "Ditto", lvl: 31 }
-  ] },
-  { key: "Route 15", pok: [
-    { n: "Gloom", lvl: 28 }, { n: "Gloom", lvl: 31 },
-    { n: "Weepinbell", lvl: 28 }, { n: "Weepinbell", lvl: 31 },
-    { n: "Ditto", lvl: 28 }, { n: "Ditto", lvl: 31 },
-    { n: "Nidorino", lvl: 28 }, { n: "Nidorino", lvl: 31 },
-    { n: "Oddish", lvl: 28 }, { n: "Oddish", lvl: 31 }, // Night
-    { n: "Bellsprout", lvl: 28 }, { n: "Bellsprout", lvl: 31 } // Day
-  ] },
-  { key: "Route 24", pok: [
-    { n: "Oddish", lvl: 12 }, { n: "Oddish", lvl: 14 },
-    { n: "Bellsprout", lvl: 12 }, { n: "Bellsprout", lvl: 14 }
-  ] },
-  { key: "Route 25", pok: [
-    { n: "Oddish", lvl: 12 }, { n: "Oddish", lvl: 14 },
-    { n: "Bellsprout", lvl: 12 }, { n: "Bellsprout", lvl: 14 }
-  ] },
-  { key: "Mt. Moon", pok: [
-    { n: "Zubat", lvl: 6 }, { n: "Zubat", lvl: 12 },
-    { n: "Geodude", lvl: 6 }, { n: "Geodude", lvl: 12 },
-    { n: "Paras", lvl: 6 }, { n: "Paras", lvl: 12 }
-  ] },
-  { key: "Rock Tunnel", pok: [
-    { n: "Zubat", lvl: 13 }, { n: "Zubat", lvl: 17 },
-    { n: "Geodude", lvl: 13 }, { n: "Geodude", lvl: 17 },
-    { n: "Machop", lvl: 13 }, { n: "Machop", lvl: 17 }
-  ] },
-  { key: "Power Plant", pok: [
-    { n: "Magnemite", lvl: 22 }, { n: "Magnemite", lvl: 37 },
-    { n: "Magneton", lvl: 22 }, { n: "Magneton", lvl: 37 }
-  ] },
-  { key: "Route 16", pok: [
-    { n: "Spearow", lvl: 22 }, { n: "Spearow", lvl: 26 },
-    { n: "Doduo", lvl: 22 }, { n: "Doduo", lvl: 26 }
-  ] },
-  { key: "Route 17", pok: [
-    { n: "Spearow", lvl: 27 }, { n: "Spearow", lvl: 29 },
-    { n: "Doduo", lvl: 27 }, { n: "Doduo", lvl: 29 }
-  ] },
-  { key: "Route 18", pok: [
-    { n: "Spearow", lvl: 27 }, { n: "Spearow", lvl: 29 },
-    { n: "Doduo", lvl: 27 }, { n: "Doduo", lvl: 29 }
-  ] },
-  { key: "Route 19", pok: [
-    { n: "Tentacool", lvl: 30 }, { n: "Tentacool", lvl: 40 },
-    { n: "Tentacruel", lvl: 30 }, { n: "Tentacruel", lvl: 40 }
-  ] },
-  { key: "Route 20", pok: [
-    { n: "Tentacool", lvl: 30 }, { n: "Tentacool", lvl: 40 },
-    { n: "Tentacruel", lvl: 30 }, { n: "Tentacruel", lvl: 40 }
-  ] },
-  { key: "Route 21", pok: [ { n: "Tangela", lvl: 33 }, { n: "Tangela", lvl: 37 } ] },
-  { key: "Route 23", pok: [
-    { n: "Ditto", lvl: 41 }, { n: "Ditto", lvl: 46 },
-    { n: "Primeape", lvl: 41 }, { n: "Primeape", lvl: 46 },
-    { n: "Arbok", lvl: 41 }, { n: "Arbok", lvl: 46 }
-  ] },
-  { key: "Pokémon Tower", pok: [
-    { n: "Gastly", lvl: 13 }, { n: "Gastly", lvl: 21 },
-    { n: "Cubone", lvl: 13 }, { n: "Cubone", lvl: 21 },
-    { n: "Haunter", lvl: 13 }, { n: "Haunter", lvl: 21 }
-  ] },
-  { key: "Safari Zone (Surf)", pok: [ { n: "Slowpoke", lvl: 25 }, { n: "Slowpoke", lvl: 35 } ] },
-  { key: "Seafoam Islands", pok: [
-    { n: "Zubat", lvl: 30 }, { n: "Zubat", lvl: 40 },
-    { n: "Golbat", lvl: 30 }, { n: "Golbat", lvl: 40 },
-    { n: "Psyduck", lvl: 30 }, { n: "Psyduck", lvl: 40 },
-    { n: "Golduck", lvl: 30 }, { n: "Golduck", lvl: 40 },
-    { n: "Slowpoke", lvl: 30 }, { n: "Slowpoke", lvl: 40 }
-  ] },
-  { key: "Pokémon Mansion", pok: [
-    { n: "Rattata", lvl: 32 }, { n: "Rattata", lvl: 40 },
-    { n: "Grimer", lvl: 32 }, { n: "Grimer", lvl: 40 },
-    { n: "Koffing", lvl: 32 }, { n: "Koffing", lvl: 40 },
-    { n: "Muk", lvl: 32 }, { n: "Muk", lvl: 40 },
-    { n: "Weezing", lvl: 32 }, { n: "Weezing", lvl: 40 },
-    { n: "Ditto", lvl: 32 }, { n: "Ditto", lvl: 40 }
-  ] },
-  { key: "Victory Road", pok: [
-    { n: "Machop", lvl: 42 }, { n: "Machop", lvl: 46 },
-    { n: "Machoke", lvl: 42 }, { n: "Machoke", lvl: 46 },
-    { n: "Marowak", lvl: 42 }, { n: "Marowak", lvl: 46 }
-  ] },
-  { key: "Cerulean Cave (Giriş)", pok: [
-    { n: "Wobbuffet", lvl: 50 }, { n: "Wobbuffet", lvl: 54 },
-    { n: "Lickitung", lvl: 50 }, { n: "Lickitung", lvl: 54 }
+  { key: "Celadon City", pok: [
+    { n: "Grimer", lvl: 30 },
+    { n: "Grimer", lvl: 35 },
   ] },
   { key: "Cerulean Cave", pok: [
-    { n: "Golbat", lvl: 52 }, { n: "Golbat", lvl: 58 },
-    { n: "Graveler", lvl: 52 }, { n: "Graveler", lvl: 58 },
-    { n: "Magneton", lvl: 52 }, { n: "Magneton", lvl: 58 },
-    { n: "Machoke", lvl: 52 }, { n: "Machoke", lvl: 58 },
-    { n: "Marowak", lvl: 52 }, { n: "Marowak", lvl: 58 },
-    { n: "Ditto", lvl: 52 }, { n: "Ditto", lvl: 58 },
-    { n: "Kadabra", lvl: 52 }, { n: "Kadabra", lvl: 58 }
+    { n: "Golduck", lvl: 47 },
+    { n: "Golduck", lvl: 50 },
+    { n: "Kadabra", lvl: 56 },
+    { n: "Kadabra", lvl: 58 },
+    { n: "Lickitung", lvl: 52 },
+    { n: "Lickitung", lvl: 54 },
+    { n: "Parasect", lvl: 54 },
+    { n: "Parasect", lvl: 56 },
+    { n: "Slowbro", lvl: 47 },
+    { n: "Slowbro", lvl: 50 },
+    { n: "Wobbuffet", lvl: 52 },
+    { n: "Wobbuffet", lvl: 54 },
   ] },
-  { key: "Kindle Road (1)", pok: [
-    { n: "Meowth", lvl: 34 }, { n: "Meowth", lvl: 38 },
-    { n: "Spearow", lvl: 34 }, { n: "Spearow", lvl: 38 },
-    { n: "Ponyta", lvl: 34 }, { n: "Ponyta", lvl: 38 },
-    { n: "Geodude", lvl: 34 }, { n: "Geodude", lvl: 38 }
+  { key: "Cinnabar Island", pok: [
+    { n: "Tentacool", lvl: 30 },
+    { n: "Tentacool", lvl: 35 },
   ] },
-  { key: "Mt. Ember", pok: [
-    { n: "Machop", lvl: 38 }, { n: "Machop", lvl: 44 },
-    { n: "Machoke", lvl: 38 }, { n: "Machoke", lvl: 44 },
-    { n: "Geodude", lvl: 38 }, { n: "Geodude", lvl: 44 },
-    { n: "Graveler", lvl: 38 }, { n: "Graveler", lvl: 44 },
-    { n: "Weezing", lvl: 38 }, { n: "Weezing", lvl: 44 }
+  { key: "Diglett's Cave", pok: [
+    { n: "Diglett", lvl: 14 },
+    { n: "Diglett", lvl: 16 },
   ] },
-  { key: "Cape Brink (2)", pok: [
-    { n: "Slowpoke", lvl: 44 }, { n: "Slowpoke", lvl: 50 },
-    { n: "Slowbro", lvl: 44 }, { n: "Slowbro", lvl: 50 },
-    { n: "Golduck", lvl: 40 }, { n: "Golduck", lvl: 50 }
+  { key: "Five Isle Meadow", pok: [
+    { n: "Pidgeotto", lvl: 46 },
+    { n: "Pidgeotto", lvl: 48 },
   ] },
-  { key: "Three Isle Port (3)", pok: [ { n: "Dunsparce", lvl: 30 }, { n: "Dunsparce", lvl: 35 } ] },
-  { key: "Bond Bridge (3)", pok: [
-    { n: "Pidgey", lvl: 30 }, { n: "Pidgey", lvl: 34 },
-    { n: "Oddish", lvl: 30 }, { n: "Oddish", lvl: 34 },
-    { n: "Gloom", lvl: 30 }, { n: "Gloom", lvl: 34 },
-    { n: "Venonat", lvl: 30 }, { n: "Venonat", lvl: 34 },
-    { n: "Bellsprout", lvl: 30 }, { n: "Bellsprout", lvl: 34 },
-    { n: "Weepinbell", lvl: 30 }, { n: "Weepinbell", lvl: 34 }
+  { key: "Four Island", pok: [
+    { n: "Wooper", lvl: 40 },
+    { n: "Wooper", lvl: 50 },
   ] },
-  { key: "Berry Forest (3)", pok: [
-    { n: "Pidgey", lvl: 32 }, { n: "Pidgey", lvl: 36 },
-    { n: "Venonat", lvl: 32 }, { n: "Venonat", lvl: 36 }
+  { key: "Fuchsia City", pok: [
+    { n: "Psyduck", lvl: 30 },
+    { n: "Psyduck", lvl: 35 },
+    { n: "Slowpoke", lvl: 30 },
+    { n: "Slowpoke", lvl: 35 },
   ] },
   { key: "Icefall Cave", pok: [
-    { n: "Zubat", lvl: 40 }, { n: "Zubat", lvl: 50 },
-    { n: "Golbat", lvl: 40 }, { n: "Golbat", lvl: 50 },
-    { n: "Seel", lvl: 40 }, { n: "Seel", lvl: 50 },
-    { n: "Dewgong", lvl: 40 }, { n: "Dewgong", lvl: 50 }
+    { n: "Dewgong", lvl: 46 },
+    { n: "Dewgong", lvl: 48 },
+    { n: "Golbat", lvl: 46 },
+    { n: "Golbat", lvl: 48 },
+    { n: "Piloswine", lvl: 46 },
+    { n: "Piloswine", lvl: 48 },
+    { n: "Seel", lvl: 40 },
+    { n: "Seel", lvl: 50 },
+    { n: "Tentacool", lvl: 40 },
+    { n: "Tentacool", lvl: 50 },
+  ] },
+  { key: "Kindle Road", pok: [
+    { n: "Meowth", lvl: 34 },
+    { n: "Meowth", lvl: 36 },
+    { n: "Ponyta", lvl: 34 },
+    { n: "Ponyta", lvl: 36 },
+    { n: "Tentacool", lvl: 30 },
+    { n: "Tentacool", lvl: 40 },
   ] },
   { key: "Lost Cave", pok: [
-    { n: "Zubat", lvl: 42 }, { n: "Zubat", lvl: 48 },
-    { n: "Golbat", lvl: 42 }, { n: "Golbat", lvl: 48 },
-    { n: "Gastly", lvl: 42 }, { n: "Gastly", lvl: 48 },
-    { n: "Haunter", lvl: 42 }, { n: "Haunter", lvl: 48 }
+    { n: "Golbat", lvl: 48 },
+    { n: "Golbat", lvl: 50 },
+    { n: "Haunter", lvl: 48 },
+    { n: "Haunter", lvl: 50 },
   ] },
-  { key: "Pattern Bush (6)", pok: [
-    { n: "Kakuna", lvl: 20 }, { n: "Kakuna", lvl: 25 },
-    { n: "Metapod", lvl: 20 }, { n: "Metapod", lvl: 25 },
-    { n: "Caterpie", lvl: 20 }, { n: "Caterpie", lvl: 25 },
-    { n: "Weedle", lvl: 20 }, { n: "Weedle", lvl: 25 },
-    { n: "Spinarak", lvl: 20 }, { n: "Spinarak", lvl: 25 },
-    { n: "Ledyba", lvl: 20 }, { n: "Ledyba", lvl: 25 }
+  { key: "Lost Cave (Night)", pok: [
+    { n: "Misdreavus", lvl: 48 },
+    { n: "Misdreavus", lvl: 50 },
+    { n: "Murkrow", lvl: 48 },
+    { n: "Murkrow", lvl: 50 },
   ] },
-  { key: "Ruin Valley (6)", pok: [
-    { n: "Spearow", lvl: 48 }, { n: "Spearow", lvl: 50 },
-    { n: "Fearow", lvl: 48 }, { n: "Fearow", lvl: 50 },
-    { n: "Meowth", lvl: 48 }, { n: "Meowth", lvl: 50 },
-    { n: "Sentret", lvl: 48 }, { n: "Sentret", lvl: 50 }
-  ] }
+  { key: "Memorial Pillar", pok: [
+    { n: "Skiploom", lvl: 46 },
+    { n: "Skiploom", lvl: 48 },
+  ] },
+  { key: "Mt. Ember", pok: [
+    { n: "Geodude", lvl: 38 },
+    { n: "Geodude", lvl: 46 },
+    { n: "Machop", lvl: 38 },
+    { n: "Machop", lvl: 40 },
+    { n: "Magcargo", lvl: 44 },
+    { n: "Magcargo", lvl: 46 },
+    { n: "Rapidash", lvl: 40 },
+    { n: "Slugma", lvl: 44 },
+    { n: "Slugma", lvl: 46 },
+  ] },
+  { key: "Mt. Moon", pok: [
+    { n: "Zubat", lvl: 5 },
+    { n: "Zubat", lvl: 6 },
+  ] },
+  { key: "One Island", pok: [
+    { n: "Tentacool", lvl: 30 },
+    { n: "Tentacool", lvl: 40 },
+  ] },
+  { key: "Pallet Town", pok: [
+    { n: "Tentacool", lvl: 30 },
+    { n: "Tentacool", lvl: 35 },
+  ] },
+  { key: "Pattern Bush", pok: [
+    { n: "Kakuna", lvl: 48 },
+    { n: "Kakuna", lvl: 50 },
+    { n: "Metapod", lvl: 48 },
+    { n: "Metapod", lvl: 50 },
+  ] },
+  { key: "Pokémon Mansion", pok: [
+    { n: "Ditto", lvl: 28 },
+    { n: "Ditto", lvl: 30 },
+    { n: "Grimer", lvl: 27 },
+    { n: "Grimer", lvl: 29 },
+    { n: "Koffing", lvl: 27 },
+    { n: "Koffing", lvl: 29 },
+    { n: "Ponyta", lvl: 28 },
+    { n: "Ponyta", lvl: 30 },
+    { n: "Raticate", lvl: 28 },
+    { n: "Raticate", lvl: 30 },
+    { n: "Rattata", lvl: 28 },
+    { n: "Rattata", lvl: 29 },
+  ] },
+  { key: "Pokémon Tower", pok: [
+    { n: "Cubone", lvl: 13 },
+    { n: "Cubone", lvl: 17 },
+    { n: "Gastly", lvl: 13 },
+    { n: "Gastly", lvl: 17 },
+    { n: "Golbat", lvl: 13 },
+    { n: "Golbat", lvl: 17 },
+    { n: "Haunter", lvl: 25 },
+    { n: "Zubat", lvl: 13 },
+    { n: "Zubat", lvl: 17 },
+  ] },
+  { key: "Power Plant", pok: [
+    { n: "Pikachu", lvl: 26 },
+    { n: "Pikachu", lvl: 28 },
+  ] },
+  { key: "Rock Tunnel", pok: [
+    { n: "Zubat", lvl: 13 },
+    { n: "Zubat", lvl: 15 },
+  ] },
+  { key: "Route 4", pok: [
+    { n: "Rattata", lvl: 7 },
+    { n: "Rattata", lvl: 8 },
+    { n: "Tentacool", lvl: 30 },
+    { n: "Tentacool", lvl: 35 },
+  ] },
+  { key: "Route 4 (Day/Morning)", pok: [
+    { n: "Spearow", lvl: 7 },
+    { n: "Spearow", lvl: 8 },
+  ] },
+  { key: "Route 5", pok: [
+    { n: "Mankey", lvl: 10 },
+    { n: "Mankey", lvl: 11 },
+  ] },
+  { key: "Route 5 (Day/Morning)", pok: [
+    { n: "Pidgey", lvl: 10 },
+    { n: "Pidgey", lvl: 11 },
+  ] },
+  { key: "Route 6", pok: [
+    { n: "Psyduck", lvl: 30 },
+    { n: "Psyduck", lvl: 35 },
+    { n: "Slowpoke", lvl: 30 },
+    { n: "Slowpoke", lvl: 35 },
+  ] },
+  { key: "Route 6 (Night)", pok: [
+    { n: "Drowzee", lvl: 10 },
+    { n: "Drowzee", lvl: 12 },
+  ] },
+  { key: "Route 7", pok: [
+    { n: "Rattata", lvl: 15 },
+    { n: "Rattata", lvl: 17 },
+  ] },
+  { key: "Route 7 (Night)", pok: [
+    { n: "Houndour", lvl: 15 },
+    { n: "Houndour", lvl: 17 },
+  ] },
+  { key: "Route 8 (Day)", pok: [
+    { n: "Pidgey", lvl: 15 },
+    { n: "Pidgey", lvl: 17 },
+  ] },
+  { key: "Route 8 (Night)", pok: [
+    { n: "Hoothoot", lvl: 15 },
+    { n: "Hoothoot", lvl: 17 },
+  ] },
+  { key: "Route 9", pok: [
+    { n: "Rattata", lvl: 12 },
+    { n: "Rattata", lvl: 13 },
+  ] },
+  { key: "Route 9 (Day/Morning)", pok: [
+    { n: "Spearow", lvl: 12 },
+    { n: "Spearow", lvl: 13 },
+  ] },
+  { key: "Route 10", pok: [
+    { n: "Voltorb", lvl: 12 },
+    { n: "Voltorb", lvl: 13 },
+  ] },
+  { key: "Route 11", pok: [
+    { n: "Drowzee", lvl: 10 },
+    { n: "Drowzee", lvl: 12 },
+  ] },
+  { key: "Route 12", pok: [
+    { n: "Krabby", lvl: 20 },
+    { n: "Krabby", lvl: 22 },
+    { n: "Slowpoke", lvl: 30 },
+    { n: "Slowpoke", lvl: 35 },
+  ] },
+  { key: "Route 12 (Day/Morning)", pok: [
+    { n: "Pidgey", lvl: 20 },
+    { n: "Pidgey", lvl: 22 },
+  ] },
+  { key: "Route 12 (Night)", pok: [
+    { n: "Venonat", lvl: 20 },
+    { n: "Venonat", lvl: 22 },
+  ] },
+  { key: "Route 13 (Day/Morning)", pok: [
+    { n: "Bellsprout", lvl: 22 },
+    { n: "Bellsprout", lvl: 23 },
+  ] },
+  { key: "Route 14", pok: [
+    { n: "Nidorina", lvl: 23 },
+    { n: "Nidorina", lvl: 24 },
+  ] },
+  { key: "Route 15", pok: [
+    { n: "Nidorino", lvl: 23 },
+    { n: "Nidorino", lvl: 24 },
+  ] },
+  { key: "Route 16", pok: [
+    { n: "Grimer", lvl: 19 },
+    { n: "Grimer", lvl: 20 },
+    { n: "Raticate", lvl: 20 },
+  ] },
+  { key: "Route 17", pok: [
+    { n: "Raticate", lvl: 20 },
+    { n: "Raticate", lvl: 22 },
+  ] },
+  { key: "Route 18", pok: [
+    { n: "Raticate", lvl: 23 },
+    { n: "Raticate", lvl: 24 },
+  ] },
+  { key: "Route 18 (Day/Morning)", pok: [
+    { n: "Doduo", lvl: 23 },
+    { n: "Doduo", lvl: 24 },
+  ] },
+  { key: "Route 18 (Night)", pok: [
+    { n: "Grimer", lvl: 23 },
+    { n: "Grimer", lvl: 24 },
+  ] },
+  { key: "Route 21", pok: [
+    { n: "Tangela", lvl: 26 },
+    { n: "Tangela", lvl: 28 },
+  ] },
+  { key: "Route 22", pok: [
+    { n: "Poliwhirl", lvl: 30 },
+    { n: "Poliwhirl", lvl: 35 },
+  ] },
+  { key: "Route 23", pok: [
+    { n: "Arbok", lvl: 38 },
+    { n: "Arbok", lvl: 39 },
+    { n: "Primeape", lvl: 38 },
+    { n: "Primeape", lvl: 39 },
+    { n: "Psyduck", lvl: 30 },
+    { n: "Psyduck", lvl: 40 },
+    { n: "Slowpoke", lvl: 30 },
+    { n: "Slowpoke", lvl: 40 },
+  ] },
+  { key: "Route 24 (Day/Morning)", pok: [
+    { n: "Pidgey", lvl: 8 },
+    { n: "Pidgey", lvl: 9 },
+  ] },
+  { key: "Route 25", pok: [
+    { n: "Seaking", lvl: 33 },
+    { n: "Seaking", lvl: 35 },
+  ] },
+  { key: "Route 25 (Day/Morning)", pok: [
+    { n: "Bellsprout", lvl: 8 },
+    { n: "Bellsprout", lvl: 10 },
+  ] },
+  { key: "Ruin Valley", pok: [
+    { n: "Marill", lvl: 40 },
+    { n: "Marill", lvl: 50 },
+  ] },
+  { key: "Seafoam Islands", pok: [
+    { n: "Dewgong", lvl: 34 },
+    { n: "Dewgong", lvl: 40 },
+    { n: "Kingler", lvl: 28 },
+    { n: "Kingler", lvl: 30 },
+    { n: "Krabby", lvl: 27 },
+    { n: "Krabby", lvl: 28 },
+    { n: "Psyduck", lvl: 26 },
+    { n: "Psyduck", lvl: 28 },
+    { n: "Seel", lvl: 26 },
+    { n: "Seel", lvl: 29 },
+    { n: "Slowpoke", lvl: 26 },
+    { n: "Slowpoke", lvl: 28 },
+  ] },
+  { key: "Sevault Canyon", pok: [
+    { n: "Marowak", lvl: 48 },
+    { n: "Marowak", lvl: 50 },
+  ] },
+  { key: "Three Isle Port", pok: [
+    { n: "Dunsparce", lvl: 44 },
+    { n: "Dunsparce", lvl: 46 },
+  ] },
+  { key: "Treasure Beach", pok: [
+    { n: "Tangela", lvl: 34 },
+    { n: "Tangela", lvl: 36 },
+  ] },
+  { key: "Victory Road", pok: [
+    { n: "Donphan", lvl: 42 },
+    { n: "Donphan", lvl: 44 },
+    { n: "Marowak", lvl: 44 },
+    { n: "Marowak", lvl: 46 },
+    { n: "Rhydon", lvl: 42 },
+    { n: "Rhydon", lvl: 44 },
+    { n: "Sandslash", lvl: 44 },
+    { n: "Sandslash", lvl: 46 },
+    { n: "Ursaring", lvl: 42 },
+    { n: "Ursaring", lvl: 44 },
+  ] },
+  { key: "Viridian City", pok: [
+    { n: "Poliwag", lvl: 30 },
+    { n: "Poliwag", lvl: 35 },
+  ] },
 ];
     // --- YENİ HORDE LİSTESİ SONU ---
 
@@ -555,7 +720,45 @@ const HORDES = [
     // --- TÜM FONKSİYONLAR ---
 
     const escapeHtml = (unsafe) => { /* ... Öncekiyle aynı ... */ if (typeof unsafe !== 'string') return unsafe; return unsafe .replace(/&/g, "&amp;") .replace(/</g, "&lt;") .replace(/>/g, "&gt;") .replace(/"/g, "&quot;") .replace(/'/g, "&#039;"); };
-    function populateHordeSelect() { /* ... Öncekiyle aynı ... */ const hsel = document.getElementById('hordeSelect');hsel.innerHTML = ''; HORDES.forEach((h, i) => {const o = document.createElement('option');o.value = i;const pokeGroups = {};h.pok.forEach(p => {if (!pokeGroups[p.n]) {pokeGroups[p.n] = { levels: [], isMine: false };}pokeGroups[p.n].levels.push(p.lvl);if (p.mine) {pokeGroups[p.n].isMine = true;}});const pokeStrings = Object.keys(pokeGroups).map(name => {const group = pokeGroups[name];const levels = [...new Set(group.levels)].sort((a,b) => a-b);let levelStr;if (levels.length > 1 && levels[levels.length-1] === levels[0] + levels.length -1 ) { levelStr = `${levels[0]}-${levels[levels.length - 1]}`; } else { levelStr = levels.join(', '); } const icon = group.isMine ? '💎 ' : '';return `<span class="horde-select-option-pokemon">${icon}${escapeHtml(name)} (Lvl ${levelStr})</span>`;});o.innerHTML = `${escapeHtml(h.key)} (${pokeStrings.join(', ')})`;hsel.appendChild(o);}); }
+    function populateHordeSelect() {
+        const hsel = document.getElementById('hordeSelect');
+        hsel.innerHTML = '';
+        HORDES.forEach((h, i) => {
+            const o = document.createElement('option');
+            o.value = i;
+            const pokeGroups = {};
+            h.pok.forEach(p => {
+                if (!pokeGroups[p.n]) {
+                    pokeGroups[p.n] = { levels: [], isMine: false };
+                }
+                pokeGroups[p.n].levels.push(p.lvl);
+                if (p.mine) {
+                    pokeGroups[p.n].isMine = true;
+                }
+            });
+            const pokeStrings = Object.keys(pokeGroups).map(name => {
+                const group = pokeGroups[name];
+                const levels = [...new Set(group.levels)].sort((a, b) => a - b);
+                const minLevel = levels[0];
+                const maxLevel = levels[levels.length - 1];
+                const isContinuous = levels.every((lvl, idx) => idx === 0 || lvl === levels[idx - 1] + 1);
+                let levelStr;
+                if (levels.length > 1) {
+                    if (isContinuous || levels.length === 2) {
+                        levelStr = `${minLevel}-${maxLevel}`;
+                    } else {
+                        levelStr = levels.join(', ');
+                    }
+                } else {
+                    levelStr = `${minLevel}`;
+                }
+                const icon = group.isMine ? '💎 ' : '';
+                return `<span class="horde-select-option-pokemon">${icon}${escapeHtml(name)} (Lvl ${levelStr})</span>`;
+            });
+            o.innerHTML = `${escapeHtml(h.key)} (${pokeStrings.join(', ')})`;
+            hsel.appendChild(o);
+        });
+    }
     function parseIVEV(val){ /* ... Öncekiyle aynı ... */ const arr=val.split('/').map(Number); return {iv:arr[0]||0, ev:arr[1]||0}; }
     function calcHP(base,iv,ev,level){ /* ... Öncekiyle aynı ... */ return Math.floor(((base+iv)*2 + Math.floor(ev/4))*level/100)+level+10; }
     function calcOther(base,iv,ev,level,mult=1){ /* ... Öncekiyle aynı ... */ return Math.floor((((base+iv)*2 + Math.floor(ev/4))*level/100)+5)*mult; }
