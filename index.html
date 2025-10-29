@@ -763,7 +763,36 @@ const HORDES = [
     function calcHP(base,iv,ev,level){ /* ... Öncekiyle aynı ... */ return Math.floor(((base+iv)*2 + Math.floor(ev/4))*level/100)+level+10; }
     function calcOther(base,iv,ev,level,mult=1){ /* ... Öncekiyle aynı ... */ return Math.floor((((base+iv)*2 + Math.floor(ev/4))*level/100)+5)*mult; }
     function natureMultiplierForAtk(n){ /* ... Öncekiyle aynı ... */ if(['modest','mild','rash','quiet'].includes(n)) return 1.1; if(n==='spatk_down') return 0.9; return 1.0; }
-    function damageGiven(spAtk,spDef,power,level,itemMult,ratio,aoeMult){ /* ... Öncekiyle aynı ... */ const A=Math.floor((2*level)/5+2); const raw=Math.floor((A*power*(spAtk/Math.max(1,spDef)))/50)+2; return Math.max(1, Math.floor(raw*itemMult*ratio*aoeMult)); }
+    function damageGiven(spAtk,spDef,power,level,itemMult,ratio,aoeMult){
+        // *** NEWLY ADDED STAB MULTIPLIER ***
+        // Meowth (Normal) gets 1.5x STAB for using Hyper Voice (Normal).
+        const stabMult = 1.5;
+
+        // STEP 1: Base Power (BP) Modification
+        // Silk Scarf (itemMult) modifies Base Power, not final damage.
+        const modifiedPower = Math.floor(power * itemMult);
+
+        // STEP 2: Base Damage (D0)
+        const A = Math.floor((2*level)/5+2);
+        const D0_raw = Math.floor((A*modifiedPower*(spAtk/Math.max(1,spDef)))/50)+2;
+
+        // STEP 3: Spread Modifier (aoeMult)
+        // Applying Math.floor at each step mimics the game's integer mechanics.
+        let D1 = Math.floor(D0_raw * aoeMult);
+
+        // STEP 4: Critical Hit (Skipped in this simulator)
+
+        // STEP 5: Random Modifier (ratio)
+        let D3 = Math.floor(D1 * ratio);
+
+        // STEP 6: STAB Modifier (The most important missing part)
+        let D4 = Math.floor(D3 * stabMult);
+
+        // STEP 7: Type Effectiveness (Always 1x for Hyper Voice, skipped)
+
+        // STEP 8: Final Damage
+        return Math.max(1, D4);
+    }
     function createHPBar(hp, percent) { /* ... Öncekiyle aynı ... */ const p = Math.max(0, Math.min(100, percent.toFixed(0))); let barColor = '#4CAF50'; if (p < 50) barColor = '#ffeb3b'; if (p < 25) barColor = '#f44336'; return `<div class="hp-bar-container" title="${hp} HP (${p}%)"><div class="hp-bar" style="width:${p}%; background-color:${barColor};"></div><span class="hp-bar-text">${hp} (${p}%)</span></div>`; }
 
     // ✅ DÜZELTME (Seviye Aralığı & Hayatta Hesaplama & OHKO Metni): Fonksiyon tamamen güncellendi
